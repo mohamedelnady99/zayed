@@ -1,391 +1,617 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#101b33">
-  <title>استبيان متطلبات تطبيق العمالة المنزلية</title>
-  <style>
-    :root {
-      --navy: #101b33;
-      --navy-2: #1b2b4b;
-      --yellow: #f4c542;
-      --ink: #172033;
-      --muted: #687386;
-      --line: #e3e8ef;
-      --paper: #ffffff;
-      --bg: #f3f5f8;
-      --soft: #f8f9fb;
-      --danger: #a64a27;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--ink);
-      font-family: Tahoma, Arial, sans-serif;
-      line-height: 1.8;
-    }
-    .topbar {
-      background: var(--navy);
-      color: #fff;
-      padding: 18px 24px;
-      border-bottom: 4px solid var(--yellow);
-    }
-    .topbar-inner, main { max-width: 1000px; margin: 0 auto; }
-    .brand { font-size: 13px; color: #c9d2e2; letter-spacing: .2px; }
-    .topbar h1 { margin: 5px 0 0; font-size: clamp(21px, 3vw, 30px); line-height: 1.5; }
-    main { padding: 28px 18px 60px; }
-    .intro {
-      background: var(--paper);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 22px 24px;
-      margin-bottom: 22px;
-      box-shadow: 0 5px 20px rgba(16,27,51,.04);
-    }
-    .intro p { margin: 7px 0; color: var(--muted); }
-    .meta {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-      margin-top: 18px;
-    }
-    .meta label { font-size: 13px; color: var(--muted); display: block; }
-    .meta input {
-      width: 100%; border: 0; border-bottom: 1px solid #cbd3df;
-      border-radius: 0; padding: 8px 2px; outline: none; font: inherit; background: transparent;
-    }
-    .toolbar {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 12px; flex-wrap: wrap; margin: 18px 0 24px;
-    }
-    .progress { color: var(--muted); font-size: 13px; }
-    .actions { display: flex; gap: 10px; flex-wrap: wrap; }
-    button {
-      border: 0; border-radius: 9px; padding: 10px 16px;
-      font: 700 14px Tahoma, Arial, sans-serif; cursor: pointer;
-      transition: transform .15s ease, opacity .15s ease;
-    }
-    button:hover { transform: translateY(-1px); }
-    button:disabled { opacity: .45; cursor: not-allowed; transform: none; }
-    .primary { background: var(--yellow); color: var(--navy); }
-    .secondary { background: var(--navy); color: #fff; }
-    .light { background: #edf1f6; color: var(--navy); }
-    .section {
-      background: var(--paper); border: 1px solid var(--line);
-      border-radius: 15px; margin: 18px 0; overflow: hidden;
-      box-shadow: 0 4px 18px rgba(16,27,51,.035);
-      break-inside: avoid;
-    }
-    .section-title {
-      margin: 0; padding: 14px 20px; background: var(--navy);
-      color: #fff; font-size: 17px; display: flex; align-items: center; gap: 10px;
-    }
-    .section-title .num {
-      width: 27px; height: 27px; border-radius: 8px;
-      background: var(--yellow); color: var(--navy);
-      display: inline-grid; place-items: center; font-size: 13px;
-    }
-    .questions { padding: 4px 20px 12px; }
-    .question {
-      padding: 17px 0; border-bottom: 1px solid var(--line);
-      break-inside: avoid;
-    }
-    .question:last-child { border-bottom: 0; }
-    .q-title {
-      display: flex; gap: 10px; align-items: flex-start;
-      font-weight: 700; font-size: 15px; margin-bottom: 10px;
-    }
-    .q-number {
-      flex: 0 0 30px; height: 30px; display: grid; place-items: center;
-      background: #f1f3f7; color: var(--navy); border-radius: 8px; font-size: 13px;
-    }
-    .urgent {
-      display: inline-block; font-size: 11px; color: var(--danger);
-      background: #fff1eb; border: 1px solid #f4d3c5;
-      border-radius: 20px; padding: 0 9px; margin-right: 6px; white-space: nowrap;
-      vertical-align: 2px;
-    }
-    textarea {
-      width: 100%; min-height: 88px; resize: vertical;
-      border: 1px solid #dce2eb; border-radius: 10px;
-      padding: 12px 13px; font: 14px/1.8 Tahoma, Arial, sans-serif;
-      color: var(--ink); background: #fcfcfd; outline: none;
-    }
-    textarea:focus, .meta input:focus { border-color: #d2a91f; }
-    .answer-tools {
-      display: flex; align-items: center; gap: 9px; flex-wrap: wrap; margin-top: 9px;
-    }
-    .record {
-      background: #edf1f6; color: var(--navy); padding: 7px 11px; font-size: 12px;
-    }
-    .record.recording { background: #fff0ed; color: #a12e22; }
-    .audio-status { color: var(--muted); font-size: 12px; }
-    audio { height: 34px; max-width: 260px; }
-    .footer-note {
-      margin-top: 25px; padding: 17px 20px; border: 1px dashed #cbd3df;
-      border-radius: 12px; color: var(--muted); font-size: 13px; background: #fff;
-    }
-    .bottom-actions {
-      display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;
-      margin: 26px 0 10px;
-    }
-    @media (max-width: 600px) {
-      main { padding: 18px 12px 40px; }
-      .meta { grid-template-columns: 1fr; }
-      .intro { padding: 18px; }
-      .questions { padding-inline: 14px; }
-      .section-title { padding-inline: 15px; }
-      .toolbar { align-items: flex-start; }
-    }
-    @media print {
-      @page { size: A4; margin: 13mm 12mm; }
-      body { background: #fff; color: #111; font-size: 11pt; }
-      .topbar { background: #fff !important; color: var(--navy) !important; border-bottom: 2px solid #d5ae28; padding: 0 0 12px; }
-      .brand { color: #555 !important; }
-      main { max-width: none; padding: 14px 0 0; }
-      .intro, .section { box-shadow: none; }
-      .intro { padding: 14px; }
-      .toolbar, .answer-tools, .bottom-actions, .footer-note .no-print { display: none !important; }
-      .section { border: 1px solid #cfd4dc; margin: 12px 0; }
-      .section-title { background: #eef1f5 !important; color: #101b33 !important; border-bottom: 1px solid #cfd4dc; }
-      .section-title .num { border: 1px solid #b99a32; }
-      .question { padding: 12px 0; }
-      textarea {
-        min-height: 74px; background: #fff !important; border: 1px solid #cfd4dc;
-        color: #111; resize: none; overflow: visible;
-      }
-      input { color: #111; }
-      .urgent { color: #8b321c !important; background: #fff !important; }
-      .section, .question, .intro { break-inside: avoid; }
-      * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0F2A44">
+<meta name="robots" content="noindex">
+<title>استبيان تطبيق الماسة الشرق للاستقدام</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💎</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0F2A44;--yellow:#FFC928;--bg:#F8F7F4;--card:#fff;--muted:#5f6b7a;--line:#e6e3dc;--red:#c0392b;--green:#1e7f4f;--shadow:0 8px 28px rgba(15,42,68,.08)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--navy);font-family:Cairo,Tahoma,sans-serif;line-height:1.8}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:14px;padding:12px 20px;font-weight:700;background:#eceae4}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.primary{background:var(--yellow)}
+.dark{background:var(--navy);color:#fff}
+.link{background:none;padding:6px 10px;text-decoration:underline;font-weight:600}
+header{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;padding:10px 16px}
+header .in,main{max-width:720px;margin:0 auto}
+header .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+header b{font-size:14px}
+header small{display:block;opacity:.8;font-size:12px}
+header button{background:rgba(255,255,255,.14);color:#fff;padding:6px 12px;font-size:13px;white-space:nowrap}
+.bar{height:7px;background:rgba(255,255,255,.2);border-radius:9px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--yellow)}
+main{padding:18px 14px 50px}
+.card{background:var(--card);border-radius:22px;box-shadow:var(--shadow);padding:22px;margin-bottom:16px}
+h1{font-size:25px;line-height:1.6;margin:0 0 10px}
+h2{font-size:21px;line-height:1.7;margin:0 0 6px}
+.muted{color:var(--muted);font-size:14px}
+.center{text-align:center}
+.hint{background:#fff6d8;border-radius:12px;padding:8px 14px;font-size:14px;margin:10px 0 16px}
+.options{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.opt{display:flex;align-items:center;gap:10px;text-align:right;background:#fff;border:2px solid var(--line);padding:14px;font-weight:600}
+.opt .tick{flex:0 0 24px;height:24px;border:2px solid #c4c9d1;border-radius:50%;display:grid;place-items:center;font-size:14px}
+.opt.multi .tick{border-radius:7px}
+.opt[aria-pressed=true]{border-color:var(--navy);background:#fffaea}
+.opt[aria-pressed=true] .tick{background:var(--navy);border-color:var(--navy);color:var(--yellow)}
+.badge{margin-inline-start:auto;font-size:11px;background:var(--yellow);border-radius:20px;padding:0 8px;white-space:nowrap}
+.number{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.number input{width:140px;font-size:24px;text-align:center}
+input[type=number],textarea{border:2px solid var(--line);border-radius:14px;padding:10px 14px;background:#fff}
+textarea{width:100%;min-height:64px;resize:vertical;margin-top:8px}
+.voice{text-align:center;border-top:1px dashed var(--line);margin-top:18px;padding-top:16px}
+.mic{width:92px;height:92px;border-radius:50%;background:var(--yellow);font-size:38px;box-shadow:0 8px 22px rgba(255,201,40,.45);padding:0}
+.mic.on{background:var(--red);color:#fff;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 16px rgba(192,57,43,.12)}}
+@media(prefers-reduced-motion:reduce){.mic.on{animation:none}}
+.timer{font-size:22px;font-weight:800;color:var(--red)}
+.voice audio{width:100%;margin:8px 0}
+.voice label{display:block;text-align:right;font-size:13px;color:var(--muted);margin-top:8px}
+.warn{color:var(--red);font-size:14px}
+.nav{display:grid;grid-template-columns:1fr 1.4fr;gap:10px}
+.nav .skip{grid-column:1/-1;background:none;color:var(--muted);text-decoration:underline}
+ul.lines{padding:0;list-style:none;margin:0 0 14px}
+ul.lines li{padding:4px 0;font-size:16px}
+ul.lines li::before{content:'◆';color:var(--yellow);margin-inline-end:8px}
+/* رسومات الجوال */
+.phone{width:200px;margin:0 auto 16px;border:8px solid var(--navy);border-radius:28px;background:var(--bg);overflow:hidden;font-size:11px;line-height:1.7}
+.phone.wide{width:min(100%,340px);border-radius:14px}
+.phone .top{background:var(--navy);color:#fff;text-align:center;padding:4px;font-weight:700}
+.phone .body{padding:8px;display:grid;gap:6px;min-height:180px;align-content:start}
+.m-banner{background:linear-gradient(120deg,var(--navy),#2a5580);color:var(--yellow);border-radius:10px;padding:14px 8px;text-align:center;font-weight:700}
+.m-chips{display:flex;gap:4px}.m-chips span{flex:1;background:#fff;border-radius:8px;text-align:center;padding:4px 2px;box-shadow:var(--shadow)}
+.m-card{display:flex;gap:6px;align-items:center;background:#fff;border-radius:10px;padding:6px;box-shadow:var(--shadow)}
+.m-card i{font-style:normal;width:26px;height:26px;border-radius:8px;background:#eceae4;display:grid;place-items:center;flex:0 0 26px}
+.m-btn{background:var(--yellow);border-radius:9px;text-align:center;font-weight:800;padding:5px}
+.m-field{border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 8px;color:var(--muted)}
+.m-step{display:flex;gap:6px;align-items:center}.m-step::before{content:'';width:10px;height:10px;border-radius:50%;background:#cfd3da}
+.m-step.done::before{background:var(--green)}.m-step.now{font-weight:800}.m-step.now::before{background:var(--yellow)}
+/* قائمة الأقسام والملخص */
+.sec{display:flex;width:100%;align-items:center;gap:12px;background:#fff;box-shadow:var(--shadow);margin-bottom:10px;text-align:right}
+.sec .ic{font-size:26px}
+.sec small{display:block;color:var(--muted);font-weight:400}
+.sec .done{margin-inline-start:auto;color:var(--green);font-size:20px}
+.skipped button{display:block;width:100%;text-align:right;background:#fff;border:1px solid var(--line);margin:6px 0;font-weight:400;font-size:14px}
+dialog{border:0;border-radius:20px;padding:22px;max-width:340px;box-shadow:0 20px 60px rgba(0,0,0,.3);color:var(--navy)}
+dialog::backdrop{background:rgba(15,42,68,.6)}
+</style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand">استبيان جمع المتطلبات</div>
-      <h1>تطبيق العمالة المنزلية والخدمات</h1>
+<header id="header" hidden>
+  <div class="in">
+    <div class="row">
+      <div><b id="hTitle"></b><small id="hCount"></small></div>
+      <button type="button" data-go="sections">☰ الأقسام</button>
     </div>
-  </header>
+    <div class="bar"><i id="hBar"></i></div>
+  </div>
+</header>
+<main id="app"></main>
 
-  <main>
-    <section class="intro">
-      <strong>السادة فريق الشركة،</strong>
-      <p>نرجو الإجابة عن الأسئلة التالية بالتفصيل قدر الإمكان، حتى نتمكن من تحديد متطلبات التطبيق وآلية التشغيل والتكاملات المطلوبة قبل بدء التنفيذ.</p>
-      <p>جميع الإجابات مقالية. يمكن كتابة الإجابة أو تسجيلها صوتيًا بجوار كل سؤال. الأسئلة العاجلة موضحة بعلامة مستقلة.</p>
-      <div class="meta">
-        <div><label for="company">اسم الشركة</label><input id="company" type="text" placeholder="اكتب اسم الشركة"></div>
-        <div><label for="respondent">اسم الشخص المسؤول عن الإجابات</label><input id="respondent" type="text" placeholder="اكتب الاسم"></div>
-        <div><label for="date">التاريخ</label><input id="date" type="date"></div>
-        <div><label for="contact">رقم التواصل</label><input id="contact" type="text" placeholder="رقم الجوال أو وسيلة التواصل"></div>
-      </div>
-    </section>
+<dialog id="resetDialog">
+  <h2>متأكدين؟</h2>
+  <p>بيتم مسح كل الإجابات والتسجيلات من هذا الجهاز، وما يمكن استرجاعها.</p>
+  <div class="nav"><button type="button" id="resetNo">لا، رجوع</button><button type="button" class="dark" id="resetYes">نعم، امسح</button></div>
+</dialog>
 
-    <div class="toolbar">
-      <div class="progress" id="progress">42 سؤالًا — اكتب الإجابات ثم احفظ نسخة PDF.</div>
-      <div class="actions">
-        <button class="light" type="button" onclick="window.print()">حفظ / طباعة PDF</button>
-        <button class="secondary" type="button" onclick="downloadAnswers()">تنزيل الإجابات النصية</button>
-      </div>
+<script src="questions.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+'use strict';
+const STORE = 'almasah-discovery-v1';
+const app = document.getElementById('app');
+
+/* كل الأسئلة في قائمة واحدة مع رقم القسم ورقم السؤال (ثابت لأسماء الملفات) */
+const ALL = SECTIONS.flatMap((s, si) => s.questions.map((q, qi) => ({ ...q, sec: s, si, qi })));
+
+/* ---------- الحالة والحفظ ---------- */
+let state = { answers: {}, view: 'welcome', qid: null, sid: null, fromEnd: false };
+let storageWarning = '';
+try { Object.assign(state, JSON.parse(localStorage.getItem(STORE) || '{}')); } catch (e) { /* بيانات تالفة */ }
+
+function save() {
+  try { localStorage.setItem(STORE, JSON.stringify(state)); }
+  catch (e) { storageWarning = 'تعذر الحفظ على هذا الجهاز. لا تسكروا الصفحة قبل تحميل الإجابات.'; }
+}
+const ans = id => state.answers[id] || (state.answers[id] = {});
+
+/* ---------- التسجيلات في IndexedDB (مع نسخة في الذاكرة لو تعذر) ---------- */
+const memory = new Map();
+const dbReady = new Promise(resolve => {
+  try {
+    const req = indexedDB.open(STORE, 1);
+    req.onupgradeneeded = () => req.result.createObjectStore('audio');
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => resolve(null);
+  } catch (e) { resolve(null); }
+});
+async function idb(mode, run) {
+  const db = await dbReady;
+  if (!db) throw new Error('no-idb');
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction('audio', mode);
+    const req = run(tx.objectStore('audio'));
+    tx.oncomplete = () => resolve(req.result);
+    tx.onerror = tx.onabort = () => reject(tx.error);
+  });
+}
+async function putAudio(id, blob) {
+  memory.set(id, blob);
+  try { await idb('readwrite', s => s.put(blob, id)); }
+  catch (e) { storageWarning = 'التسجيل ما انحفظ على الجهاز. حمّلوا الإجابات قبل ما تسكرون الصفحة.'; }
+}
+async function getAudio(id) {
+  if (memory.has(id)) return memory.get(id);
+  try { return await idb('readonly', s => s.get(id)); } catch (e) { return null; }
+}
+async function delAudio(id) {
+  memory.delete(id);
+  try { await idb('readwrite', s => s.delete(id)); } catch (e) { /* لا شيء */ }
+}
+
+/* ---------- المنطق: الأسئلة المنطبقة والمجابة ---------- */
+const applies = q => !q.showIf || !!q.showIf(state.answers);
+const visible = () => ALL.filter(applies);
+function hasChoice(a) { return Array.isArray(a.choice) ? a.choice.length > 0 : a.choice !== undefined && a.choice !== ''; }
+function isAnswered(q) {
+  const a = state.answers[q.id];
+  return !!a && (hasChoice(a) || !!(a.text || '').trim() || !!(a.transcript || '').trim() || !!a.audio);
+}
+function optionsOf(q) {
+  if (q.type === 'yesno') return { yes: 'نعم', no: 'لا', __other: 'غير ذلك / أشرح بالصوت' };
+  if (q.type === 'single' || q.type === 'multi') return { ...q.options, __other: 'غير ذلك / أشرح بالصوت' };
+  return {};
+}
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+const clock = s => String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+
+/* ---------- التنقل ---------- */
+function go(view, extra = {}) {
+  stopRecording();
+  Object.assign(state, { view }, extra);
+  save();
+  render();
+  window.scrollTo(0, 0);
+}
+function openQuestion(id) { go('question', { qid: id }); }
+/* أول سؤال في القسم يمر على بطاقة الشرح */
+function enter(q) {
+  const first = visible().find(x => x.si === q.si);
+  if (first && first.id === q.id) go('intro', { sid: q.sec.id, qid: q.id });
+  else openQuestion(q.id);
+}
+function step(dir) {
+  const list = visible();
+  let i = list.findIndex(q => q.id === state.qid);
+  if (dir > 0) {
+    if (!list[i + 1]) return go('end', { fromEnd: false });
+    return list[i + 1].si !== list[i].si ? enter(list[i + 1]) : openQuestion(list[i + 1].id);
+  }
+  if (i <= 0) return go('sections');
+  openQuestion(list[i - 1].id);
+}
+function openSection(sid) {
+  const qs = visible().filter(q => q.sec.id === sid);
+  if (qs.length) go('intro', { sid, qid: (qs.find(q => !isAnswered(q)) || qs[0]).id, fromEnd: false });
+}
+
+/* ---------- رسومات الجوال ---------- */
+const MOCKS = {
+  home: ['الرئيسية', 'banner:أهلاً بك', 'chips:استقدام,إيجار,نقل كفالة', 'card:👩|عاملة منزلية · متاحة', 'card:🧑|سائق خاص · متاح'],
+  services: ['وين وصل طلبي', 'done:السداد', 'done:الوكالة', 'now:السفارة', 'step:التأشيرة', 'step:التذكرة', 'step:وصول العامل'],
+  rent: ['حجز إيجار', 'chips:ساعة,يوم,شهر', 'field:📅 تاريخ البداية', 'field:📍 موقع البيت', 'field:السعر: … ريال', 'btn:احجز'],
+  worker: ['السيرة الذاتية', 'banner:📷 صورة العامل', 'card:👤|الاسم · الجنسية · العمر', 'field:الخبرة واللغات', 'btn:اطلب الآن'],
+  order: ['طلب جديد', 'field:رقم التأشيرة', 'field:رقم الهوية', 'field:📎 أرفق المستند', 'btn:إرسال الطلب'],
+  contract: ['العقد', 'field:مدة العقد', 'field:الشروط والأحكام', 'field:✍️ توقيعك', 'btn:أوافق'],
+  pay: ['الدفع', 'field:قيمة الخدمة', 'field:الرسوم والضريبة', 'chips:مدى,Apple Pay,أقساط', 'btn:ادفع'],
+  invoice: ['الفاتورة', 'field:رقم الفاتورة', 'field:المبلغ قبل الضريبة', 'field:الضريبة', 'field:الإجمالي'],
+  guarantee: ['الضمان', 'banner:🛡️ باقي من الضمان', 'card:📣|عندي مشكلة', 'card:⭐|قيّم الخدمة'],
+  login: ['تسجيل الدخول', 'banner:💎 الماسة الشرق', 'field:📱 05xxxxxxxx', 'chips:1,2,3,4', 'btn:دخول'],
+  chat: ['تواصل معنا', 'card:🔔|طلبك وصل مرحلة التأشيرة', 'card:💬|مرحباً، كيف نخدمك؟', 'chips:محادثة,واتساب,اتصال'],
+  offer: ['العروض', 'banner:خصم خاص 🎁', 'card:🏷️|كود الخصم', 'card:👥|ادعُ صديقك'],
+  dashboard: ['لوحة التحكم', 'chips:طلبات جديدة,متأخرة,الإيرادات', 'card:📋|الطلبات وحالاتها', 'card:👥|العمالة والأسعار', 'card:🔐|الموظفين وصلاحياتهم'],
+  brand: ['هويتكم', 'banner:شعاركم هنا', 'btn:زر رئيسي أصفر', 'card:ℹ️|من نحن', 'card:❓|الأسئلة الشائعة'],
+  privacy: ['الخصوصية', 'banner:🔒 بياناتك محمية', 'field:سياسة الخصوصية', 'field:حذف الحساب'],
+  data: ['نقل البيانات', 'card:📊|ملفكم الحالي', 'banner:⬇️', 'card:📱|التطبيق الجديد'],
+  store: ['المتاجر', 'card:🍎|App Store', 'card:▶️|Google Play', 'field:باسم: الماسة الشرق'],
+  plan: ['خطة العمل', 'done:نفهم طلبكم', 'now:التصميم', 'step:البرمجة', 'step:التجربة', 'step:الإطلاق']
+};
+function mockup(type) {
+  const [title, ...blocks] = MOCKS[type] || MOCKS.home;
+  const body = blocks.map(b => {
+    const [kind, text] = [b.slice(0, b.indexOf(':')), b.slice(b.indexOf(':') + 1)];
+    if (kind === 'chips') return `<div class="m-chips">${text.split(',').map(t => `<span>${t}</span>`).join('')}</div>`;
+    if (kind === 'card') { const [i, t] = text.split('|'); return `<div class="m-card"><i>${i}</i><span>${t}</span></div>`; }
+    if (kind === 'done' || kind === 'now' || kind === 'step') return `<div class="m-step ${kind}">${text}</div>`;
+    return `<div class="m-${kind}">${text}</div>`;
+  }).join('');
+  return `<div class="phone ${type === 'dashboard' ? 'wide' : ''}" aria-hidden="true"><div class="top">${title}</div><div class="body">${body}</div></div>`;
+}
+
+/* ---------- الشاشات ---------- */
+function render() {
+  const list = visible();
+  /* لو السؤال المحفوظ اختفى (تغيرت الأسئلة أو الإجابات) ننتقل لأقرب سؤال */
+  if (state.view === 'question' && !list.some(q => q.id === state.qid)) state.qid = list[0].id;
+  if (state.view === 'intro' && !SECTIONS.some(s => s.id === state.sid)) state.view = 'sections';
+  header(list);
+  ({ welcome, sections, intro, question, end }[state.view] || welcome)(list);
+}
+
+function header(list) {
+  const h = document.getElementById('header');
+  h.hidden = state.view === 'welcome';
+  const q = list.find(x => x.id === state.qid);
+  const done = list.filter(isAnswered).length;
+  let title = 'الأقسام', count = `جاوبتم ${done} من ${list.length}`;
+  if (state.view === 'question' && q) { title = q.sec.title; count = `سؤال ${list.indexOf(q) + 1} من ${list.length}`; }
+  if (state.view === 'intro') title = SECTIONS.find(s => s.id === state.sid).title;
+  if (state.view === 'end') title = 'الملخص';
+  document.getElementById('hTitle').textContent = title;
+  document.getElementById('hCount').textContent = count;
+  document.getElementById('hBar').style.width = (done / list.length * 100) + '%';
+}
+
+function welcome(list) {
+  const minutes = Math.round(list.length * 0.35 / 5) * 5;
+  const started = list.some(isAnswered);
+  app.innerHTML = `
+    <div class="card center">
+      <div style="font-size:54px">💎</div>
+      <h1>الماسة الشرق للاستقدام<br>خلّونا نفهم تطبيقكم</h1>
+      <p>نشرح لكم كل جزء من التطبيق بكلام بسيط، ثم نسألكم أسئلة قصيرة.<br>
+      اضغطوا الميكروفون وجاوبوا بصوتكم، أو اختاروا من الخيارات.<br>
+      ياخذ حوالي ${minutes} دقيقة، وإجاباتكم تنحفظ فتقدرون توقفون وتكملون لاحقاً من نفس الجهاز.</p>
+      <p class="muted">في النهاية اضغطوا «تحميل الإجابات» وأرسلوا لنا الملف.</p>
+      <button type="button" class="primary" data-go="start" style="font-size:19px;min-width:200px">${started ? 'أكمل من حيث توقفت' : 'ابدأ'}</button>
+      <div><button type="button" class="link" data-go="sections">شوف كل الأقسام</button></div>
+    </div>`;
+}
+
+function sections(list) {
+  app.innerHTML = SECTIONS.map((s, i) => {
+    const qs = list.filter(q => q.si === i);
+    if (!qs.length) return '';
+    const n = qs.filter(isAnswered).length;
+    return `<button type="button" class="sec" data-section="${s.id}">
+      <span class="ic">${s.icon}</span>
+      <span>${i + 1}. ${s.title}<small>${n} من ${qs.length}</small></span>
+      <span class="done">${n === qs.length ? '✔' : ''}</span></button>`;
+  }).join('') + `<button type="button" class="dark" data-go="end" style="width:100%">الملخص وتحميل الإجابات</button>`;
+}
+
+function intro(list) {
+  const s = SECTIONS.find(x => x.id === state.sid);
+  const count = list.filter(q => q.sec.id === s.id).length;
+  app.innerHTML = `
+    <div class="card">
+      <h1>${s.icon} ${s.title}</h1>
+      ${mockup(s.mockup)}
+      <ul class="lines">${s.explanation.map(l => `<li>${esc(l)}</li>`).join('')}</ul>
+      <p class="muted center">${count} أسئلة في هذا القسم</p>
+      <button type="button" class="primary" data-go="question" style="width:100%">يلا نبدأ الأسئلة</button>
+    </div>`;
+}
+
+function question(list) {
+  const q = list.find(x => x.id === state.qid);
+  const a = ans(q.id);
+  const chosen = [].concat(a.choice ?? []);
+  const defs = [].concat(q.def ?? []);
+
+  let input = '';
+  if (q.type === 'number') {
+    input = `<div class="number"><input type="number" id="num" min="0" inputmode="numeric" value="${esc(a.choice)}" aria-label="الرقم"><b>${esc(q.unit)}</b></div>`;
+  } else if (q.type !== 'open') {
+    input = (q.type === 'multi' ? '<p class="muted">تقدرون تختارون أكثر من واحد</p>' : '') +
+      `<div class="options">${Object.entries(optionsOf(q)).map(([key, label]) => `
+        <button type="button" class="opt ${q.type === 'multi' ? 'multi' : ''}" data-opt="${esc(key)}" aria-pressed="${chosen.includes(key)}">
+          <span class="tick">${chosen.includes(key) ? '✓' : ''}</span><span>${esc(label).replace(/■ (#\w+)/, '<span style="color:$1">■</span> <bdi dir="ltr">$1</bdi>')}</span>
+          ${defs.includes(key) ? '<span class="badge">الأشيع في السوق</span>' : ''}
+        </button>`).join('')}</div>`;
+  }
+
+  app.innerHTML = `
+    <div class="card">
+      <button type="button" class="link" data-go="intro" style="padding:0">❓ شرح القسم</button>
+      <h2>${esc(q.text)}</h2>
+      <div class="hint"><b>ليه بنسأل؟</b> ${esc(q.hint)}</div>
+      ${input}
+      <div class="voice" id="voice"></div>
+      <textarea id="text" placeholder="ملاحظة كتابية (اختياري)" aria-label="ملاحظة كتابية">${esc(a.text)}</textarea>
+      <p class="warn" id="warn">${esc(storageWarning)}</p>
     </div>
+    <div class="nav">
+      <button type="button" data-nav="prev">السابق</button>
+      <button type="button" class="primary" data-nav="next">التالي</button>
+      <button type="button" class="skip" data-nav="skip">تخطي وأرجع له بعدين</button>
+      ${state.fromEnd ? '<button type="button" class="dark" data-go="end" style="grid-column:1/-1">رجوع للملخص</button>' : ''}
+    </div>`;
+  renderVoice(q.id);
+}
 
-    <form id="questionnaire">
-      <section class="section">
-        <h2 class="section-title"><span class="num">1</span> الدفع والأسعار والضريبة</h2>
-        <div class="questions">
-          <div class="question"><div class="q-title"><span class="q-number">1</span><div>أي بوابة دفع هنستخدم؟ وعندكم حساب تاجر؟ <span class="urgent">عاجل</span></div></div><textarea id="a1" placeholder="اكتب الإجابة هنا..."></textarea><div class="answer-tools"><button class="record" type="button" data-record="1">🎙 تسجيل الإجابة صوتيًا</button><span class="audio-status" id="status1">لم يبدأ التسجيل</span><audio id="audio1" controls hidden></audio></div></div>
-          <div class="question"><div class="q-title"><span class="q-number">2</span><div>إيه وسائل الدفع اللي هتبقى موجودة وقت الإطلاق: مدى، فيزا، Apple Pay، STC Pay، تابي، تمارا، تحويل بنكي؟ <span class="urgent">عاجل</span></div></div><textarea id="a2" placeholder="اكتب الإجابة هنا..."></textarea><div class="answer-tools"><button class="record" type="button" data-record="2">🎙 تسجيل الإجابة صوتيًا</button><span class="audio-status" id="status2">لم يبدأ التسجيل</span><audio id="audio2" controls hidden></audio></div></div>
-          <div class="question"><div class="q-title"><span class="q-number">3</span><div>الفلوس بتتدفع امتى: كلها مرة واحدة، ولا عربون، ولا دفعات مع كل مرحلة؟ وبأي نسب؟ <span class="urgent">عاجل</span></div></div><textarea id="a3" placeholder="اكتب الإجابة هنا..."></textarea><div class="answer-tools"><button class="record" type="button" data-record="3">🎙 تسجيل الإجابة صوتيًا</button><span class="audio-status" id="status3">لم يبدأ التسجيل</span><audio id="audio3" controls hidden></audio></div></div>
-          <div class="question"><div class="q-title"><span class="q-number">4</span><div>إيه المبالغ اللي العميل يشوفها: قيمة الخدمة، الرسوم الحكومية، التأمين، الضريبة؟ <span class="urgent">عاجل</span></div></div><textarea id="a4" placeholder="اكتب الإجابة هنا..."></textarea><div class="answer-tools"><button class="record" type="button" data-record="4">🎙 تسجيل الإجابة صوتيًا</button><span class="audio-status" id="status4">لم يبدأ التسجيل</span><audio id="audio4" controls hidden></audio></div></div>
-          <div class="question"><div class="q-title"><span class="q-number">5</span><div>السعر بيختلف حسب المدينة أو حسب سرعة الإجراءات؟</div></div><textarea id="a5" placeholder="اكتب الإجابة هنا..."></textarea><div class="answer-tools"><button class="record" type="button" data-record="5">🎙 تسجيل الإجابة صوتيًا</button><span class="audio-status" id="status5">لم يبدأ التسجيل</span><audio id="audio5" controls hidden></audio></div></div>
-          <div class="question"><div class="q-title"><span class="q-number">6</span><div>إيه باقات الإيجار (ساعة، يوم، شهر) وأسعارها؟ وأقل عدد ساعات كام؟</div></div><textarea id="a6" placeholder="اكتب الإجابة هنا..."></textarea><div class="answer-tools"><button class="record" type="button" data-record="6">🎙 تسجيل الإجابة صوتيًا</button><span class="audio-status" id="status6">لم يبدأ التسجيل</span><audio id="audio6" controls hidden></audio></div></div>
-          <div class="question"><div class="q-title"><span class="q-number">7</span><div>الشركة مسجلة في ضريبة القيمة المضافة؟ ووصلها إشعار من ZATCA بالفوترة الإلكترونية؟ <span class="urgent">عاجل</span></div></div><textarea id="a7" placeholder="اكتب الإجابة هنا..."></textarea><div class="answer-tools"><button class="record" type="button" data-record="7">🎙 تسجيل الإجابة صوتيًا</button><span class="audio-status" id="status7">لم يبدأ التسجيل</span><audio id="audio7" controls hidden></audio></div></div>
-          <div class="question"><div class="q-title"><span class="q-number">8</span><div>مين المحاسب اللي هيوافق على طريقة عرض الضريبة؟ <span class="urgent">عاجل</span></div></div><textarea id="a8" placeholder="اكتب الإجابة هنا..."></textarea><div class="answer-tools"><button class="record" type="button" data-record="8">🎙 تسجيل الإجابة صوتيًا</button><span class="audio-status" id="status8">لم يبدأ التسجيل</span><audio id="audio8" controls hidden></audio></div></div>
-          <div class="question"><div class="q-title"><span class="q-number">9</span><div>إيه اللي لازم يظهر في الفاتورة؟ ومحتاجين نموذج من فاتورتكم الحالية.</div></div><textarea id="a9" placeholder="اكتب الإجابة هنا..."></textarea><div class="answer-tools"><button class="record" type="button" data-record="9">🎙 تسجيل الإجابة صوتيًا</button><span class="audio-status" id="status9">لم يبدأ التسجيل</span><audio id="audio9" controls hidden></audio></div></div>
-          <div class="question"><div class="q-title"><span class="q-number">10</span><div>لو الدفع فشل، العامل يفضل محجوز قد إيه؟ والعميل يقدر يحاول كام مرة؟</div></div><textarea id="a10" placeholder="اكتب الإجابة هنا..."></textarea><div class="answer-tools"><button class="record" type="button" data-record="10">🎙 تسجيل الإجابة صوتيًا</button><span class="audio-status" id="status10">لم يبدأ التسجيل</span><audio id="audio10" controls hidden></audio></div></div>
-          <div class="question"><div class="q-title"><span class="q-number">11</span><div>سياسة الإلغاء واسترجاع الفلوس في كل مرحلة إيه؟ ومين اللي يوافق على الاسترجاع؟ <span class="urgent">عاجل</span></div></div><textarea id="a11" placeholder="اكتب الإجابة هنا..."></textarea><div class="answer-tools"><button class="record" type="button" data-record="11">🎙 تسجيل الإجابة صوتيًا</button><span class="audio-status" id="status11">لم يبدأ التسجيل</span><audio id="audio11" controls hidden></audio></div></div>
-          <div class="question"><div class="q-title"><span class="q-number">12</span><div>هنقبل بطاقات أجنبية؟</div></div><textarea id="a12" placeholder="اكتب الإجابة هنا..."></textarea><div class="answer-tools"><button class="record" type="button" data-record="12">🎙 تسجيل الإجابة صوتيًا</button><span class="audio-status" id="status12">لم يبدأ التسجيل</span><audio id="audio12" controls hidden></audio></div></div>
-        </div>
-      </section>
-
-      <section class="section">
-        <h2 class="section-title"><span class="num">2</span> الطلب والعقود والمراحل</h2>
-        <div class="questions">
-          <div class="question"><div class="q-title"><span class="q-number">13</span><div>إيه الحقول اللي في نموذج الطلب لكل قسم؟ <span class="urgent">عاجل</span></div></div><textarea id="a13" placeholder="اكتب الإجابة هنا..."></textarea><div class="answer-tools"><button class="record" type="button" data-record="13">🎙 تسجيل الإجابة صوتيًا</button><span class="audio-status" id="status13">لم يبدأ التسجيل</span><audio id="audio13" controls hidden></audio></div></div>
-          <div class="question"><div class="q-title"><span class="q-number">14</span><div>إيه شروط كل خدمة: التأشيرة في الاستقدام، وشروط الإيجار، وشروط نقل الكفالة؟ <span class="urgent">عاجل</span></div></div><textarea id="a14" placeholder="اكتب الإجابة هنا..."></textarea><div class="answer-tools"><button class="record" type="button" data-record="14">🎙 تسجيل الإجابة صوتيًا</button><span class="audio-status" id="status14">لم يبدأ التسجيل</span><audio id="audio14" controls hidden></audio></div></div>
-          <div class="question"><div class="q-title"><span class="q-number">15</span><div>إيه المستندات اللي العميل يرفعها؟ وبأي صيغة؟ وأقصى حجم ليها كام؟</div></div><textarea id="a15" placeholder="اكتب الإجابة هنا..."></textarea><div class="answer-tools"><button class="record" type="button" data-record="15">🎙 تسجيل الإجابة صوتيًا</button><span class="audio-status" id="status15">لم يبدأ التسجيل</span><audio id="audio15" controls hidden></audio></div></div>
-          <div class="question"><div class="q-title"><span class="q-number">16</span><div>في الساعة اللي العميل يقدر يعدّل فيها، يعدّل إيه بالظبط؟ والساعة دي تفضل سارية بعد ما يدفع؟</div></div><textarea id="a16" placeholder="اكتب الإجابة هنا..."></textarea><div class="answer-tools"><button class="record" type="button" data-record="16">🎙 تسجيل الإجابة صوتيًا</button><span class="audio-status" id="status16">لم يبدأ التسجيل</span><audio id="audio16" controls hidden></audio></div></div>
-          <div class="question"><div class="q-title"><span class="q-number">17</span><div>إيه اللي بيحصل بعد ما العميل يبعت الطلب، خطوة بخطوة؟ والرد بياخد قد إيه؟ <span class="urgent">عاجل</span></div></div><textarea id="a17" placeholder="اكتب الإجابة هنا..."></textarea><div class="answer-tools"><button class="record" type="button" data-record="17">🎙 تسجيل الإجابة صوتيًا</button><span class="audio-status" id="status17">لم يبدأ التسجيل</span><audio id="audio17" controls hidden></audio></div></div>
-          <div class="question"><div class="q-title"><span class="q-number">18</span><div>إيه مراحل الإيجار ونقل الكفالة؟ وكل مرحلة بتاخد قد إيه في المتوسط؟</div></div><textarea id="a18" placeholder="اكتب الإجابة هنا..."></textarea><div class="answer-tools"><button class="record" type="button" data-record="18">🎙 تسجيل الإجابة صوتيًا</button><span class="audio-status" id="status18">لم يبدأ التسجيل</span><audio id="audio18" controls hidden></audio></div></div>
-          <div class="question"><div class="q-title"><span class="q-number">19</span><div>منصة مساند دورها إيه في شغلكم؟ <span class="urgent">عاجل</span></div></div><textarea id="a19" placeholder="اكتب الإجابة هنا..."></textarea><div class="answer-tools"><button class="record" type="button" data-record="19">🎙 تسجيل الإجابة صوتيًا</button><span class="audio-status" id="status19">لم يبدأ التسجيل</span><audio id="audio19" controls hidden></audio></div></div>
-          <div class="question"><div class="q-title"><span class="q-number">20</span><div>العميل يقدر يشوف العقد أو ينزّل نسخة منه؟</div></div><textarea id="a20" placeholder="اكتب الإجابة هنا..."></textarea><div class="answer-tools"><button class="record" type="button" data-record="20">🎙 تسجيل الإجابة صوتيًا</button><span class="audio-status" id="status20">لم يبدأ التسجيل</span><audio id="audio20" controls hidden></audio></div></div>
-          <div class="question"><div class="q-title"><span class="q-number">21</span><div>لو العامل بقى مش متاح بعد ما العميل طلبه، نعمل إيه؟</div></div><textarea id="a21" placeholder="اكتب الإجابة هنا..."></textarea><div class="answer-tools"><button class="record" type="button" data-record="21">🎙 تسجيل الإجابة صوتيًا</button><span class="audio-status" id="status21">لم يبدأ التسجيل</span><audio id="audio21" controls hidden></audio></div></div>
-        </div>
-      </section>
-
-      <section class="section">
-        <h2 class="section-title"><span class="num">3</span> التسجيل والحساب</h2>
-        <div class="questions">
-          <div class="question"><div class="q-title"><span class="q-number">22</span><div>الدخول يبقى برمز OTP بس، ولا بكلمة مرور، ولا الاتنين؟ <span class="urgent">عاجل</span></div></div><textarea id="a22" placeholder="اكتب الإجابة هنا..."></textarea><div class="answer-tools"><button class="record" type="button" data-record="22">🎙 تسجيل الإجابة صوتيًا</button><span class="audio-status" id="status22">لم يبدأ التسجيل</span><audio id="audio22" controls hidden></audio></div></div>
-          <div class="question"><div class="q-title"><span class="q-number">23</span><div>رمز التحقق 4 أرقام ولا 6؟ ويفضل صالح قد إيه؟</div></div><textarea id="a23" placeholder="اكتب الإجابة هنا..."></textarea><div class="answer-tools"><button class="record" type="button" data-record="23">🎙 تسجيل الإجابة صوتيًا</button><span class="audio-status" id="status23">لم يبدأ التسجيل</span><audio id="audio23" controls hidden></audio></div></div>
-          <div class="question"><div class="q-title"><span class="q-number">24</span><div>الدخول بحساب Apple أو Google مابيدناش رقم الهوية ولا الجوال، فعملنا شاشة «تكملة البيانات». موافقين عليها؟</div></div><textarea id="a24" placeholder="اكتب الإجابة هنا..."></textarea><div class="answer-tools"><button class="record" type="button" data-record="24">🎙 تسجيل الإجابة صوتيًا</button><span class="audio-status" id="status24">لم يبدأ التسجيل</span><audio id="audio24" controls hidden></audio></div></div>
-          <div class="question"><div class="q-title"><span class="q-number">25</span><div>نتأكد من هوية العميل عن طريق نفاذ؟</div></div><textarea id="a25" placeholder="اكتب الإجابة هنا..."></textarea><div class="answer-tools"><button class="record" type="button" data-record="25">🎙 تسجيل الإجابة صوتيًا</button><span class="audio-status" id="status25">لم يبدأ التسجيل</span><audio id="audio25" controls hidden></audio></div></div>
-          <div class="question"><div class="q-title"><span class="q-number">26</span><div>لو العميل شركة أو مؤسسة، بياناته هتختلف؟</div></div><textarea id="a26" placeholder="اكتب الإجابة هنا..."></textarea><div class="answer-tools"><button class="record" type="button" data-record="26">🎙 تسجيل الإجابة صوتيًا</button><span class="audio-status" id="status26">لم يبدأ التسجيل</span><audio id="audio26" controls hidden></audio></div></div>
-          <div class="question"><div class="q-title"><span class="q-number">27</span><div>لو العميل عايز يحذف حسابه وعنده طلب لسه شغال، نعمل إيه؟ وإيه البيانات اللي لازم تتحفظ بعد الحذف؟</div></div><textarea id="a27" placeholder="اكتب الإجابة هنا..."></textarea><div class="answer-tools"><button class="record" type="button" data-record="27">🎙 تسجيل الإجابة صوتيًا</button><span class="audio-status" id="status27">لم يبدأ التسجيل</span><audio id="audio27" controls hidden></audio></div></div>
-        </div>
-      </section>
-
-      <section class="section">
-        <h2 class="section-title"><span class="num">4</span> العمالة والخصوصية</h2>
-        <div class="questions">
-          <div class="question"><div class="q-title"><span class="q-number">28</span><div>هتبعتولنا صور العاملات الحقيقية وصور الإعلانات؟ الصور اللي في التصميم دلوقتي مؤقتة.</div></div><textarea id="a28" placeholder="اكتب الإجابة هنا..."></textarea><div class="answer-tools"><button class="record" type="button" data-record="28">🎙 تسجيل الإجابة صوتيًا</button><span class="audio-status" id="status28">لم يبدأ التسجيل</span><audio id="audio28" controls hidden></audio></div></div>
-          <div class="question"><div class="q-title"><span class="q-number">29</span><div>إيه البيانات اللي تظهر في كارت العامل وفي صفحة التفاصيل في كل قسم؟</div></div><textarea id="a29" placeholder="اكتب الإجابة هنا..."></textarea><div class="answer-tools"><button class="record" type="button" data-record="29">🎙 تسجيل الإجابة صوتيًا</button><span class="audio-status" id="status29">لم يبدأ التسجيل</span><audio id="audio29" controls hidden></audio></div></div>
-          <div class="question"><div class="q-title"><span class="q-number">30</span><div>إيه بيانات العامل اللي لازم تفضل خاصة ومايشوفهاش العميل؟ <span class="urgent">عاجل</span></div></div><textarea id="a30" placeholder="اكتب الإجابة هنا..."></textarea><div class="answer-tools"><button class="record" type="button" data-record="30">🎙 تسجيل الإجابة صوتيًا</button><span class="audio-status" id="status30">لم يبدأ التسجيل</span><audio id="audio30" controls hidden></audio></div></div>
-          <div class="question"><div class="q-title"><span class="q-number">31</span><div>بتوثقوا موافقة العامل على نشر بياناته إزاي؟ ومين اللي بيبعت البيانات؟</div></div><textarea id="a31" placeholder="اكتب الإجابة هنا..."></textarea><div class="answer-tools"><button class="record" type="button" data-record="31">🎙 تسجيل الإجابة صوتيًا</button><span class="audio-status" id="status31">لم يبدأ التسجيل</span><audio id="audio31" controls hidden></audio></div></div>
-          <div class="question"><div class="q-title"><span class="q-number">32</span><div>عندكم سياسة خصوصية، أو مستشار قال رأيه في تخزين البيانات؟</div></div><textarea id="a32" placeholder="اكتب الإجابة هنا..."></textarea><div class="answer-tools"><button class="record" type="button" data-record="32">🎙 تسجيل الإجابة صوتيًا</button><span class="audio-status" id="status32">لم يبدأ التسجيل</span><audio id="audio32" controls hidden></audio></div></div>
-          <div class="question"><div class="q-title"><span class="q-number">33</span><div>هيبقى فيه فيديو تعريفي لكل عامل؟</div></div><textarea id="a33" placeholder="اكتب الإجابة هنا..."></textarea><div class="answer-tools"><button class="record" type="button" data-record="33">🎙 تسجيل الإجابة صوتيًا</button><span class="audio-status" id="status33">لم يبدأ التسجيل</span><audio id="audio33" controls hidden></audio></div></div>
-        </div>
-      </section>
-
-      <section class="section">
-        <h2 class="section-title"><span class="num">5</span> التصميم والمحتوى</h2>
-        <div class="questions">
-          <div class="question"><div class="q-title"><span class="q-number">34</span><div>إيه درجة الأصفر اللي طلبتوها بالظبط؟ وموافقين يبقى للأزرار الأساسية بس، والكحلي للخلفيات؟</div></div><textarea id="a34" placeholder="اكتب الإجابة هنا..."></textarea><div class="answer-tools"><button class="record" type="button" data-record="34">🎙 تسجيل الإجابة صوتيًا</button><span class="audio-status" id="status34">لم يبدأ التسجيل</span><audio id="audio34" controls hidden></audio></div></div>
-          <div class="question"><div class="q-title"><span class="q-number">35</span><div>محتاجين ملفات الشعار الأصلية (SVG أو AI) والخطوط.</div></div><textarea id="a35" placeholder="اكتب الإجابة هنا..."></textarea><div class="answer-tools"><button class="record" type="button" data-record="35">🎙 تسجيل الإجابة صوتيًا</button><span class="audio-status" id="status35">لم يبدأ التسجيل</span><audio id="audio35" controls hidden></audio></div></div>
-          <div class="question"><div class="q-title"><span class="q-number">36</span><div>مين اللي بيعمل العروض؟ وأنواعها إيه؟</div></div><textarea id="a36" placeholder="اكتب الإجابة هنا..."></textarea><div class="answer-tools"><button class="record" type="button" data-record="36">🎙 تسجيل الإجابة صوتيًا</button><span class="audio-status" id="status36">لم يبدأ التسجيل</span><audio id="audio36" controls hidden></audio></div></div>
-          <div class="question"><div class="q-title"><span class="q-number">37</span><div>محتاجين محتوى صفحات الشركة: النبذة، والفروع، والأسئلة الشائعة، والشروط.</div></div><textarea id="a37" placeholder="اكتب الإجابة هنا..."></textarea><div class="answer-tools"><button class="record" type="button" data-record="37">🎙 تسجيل الإجابة صوتيًا</button><span class="audio-status" id="status37">لم يبدأ التسجيل</span><audio id="audio37" controls hidden></audio></div></div>
-        </div>
-      </section>
-
-      <section class="section">
-        <h2 class="section-title"><span class="num">6</span> التشغيل</h2>
-        <div class="questions">
-          <div class="question"><div class="q-title"><span class="q-number">38</span><div>كام موظف هيشتغل على لوحة التحكم؟ وكل واحد دوره إيه؟</div></div><textarea id="a38" placeholder="اكتب الإجابة هنا..."></textarea><div class="answer-tools"><button class="record" type="button" data-record="38">🎙 تسجيل الإجابة صوتيًا</button><span class="audio-status" id="status38">لم يبدأ التسجيل</span><audio id="audio38" controls hidden></audio></div></div>
-          <div class="question"><div class="q-title"><span class="q-number">39</span><div>خدمة العملاء شغالة من امتى لامتى؟ وإيه أرقام الاتصال والواتساب؟</div></div><textarea id="a39" placeholder="اكتب الإجابة هنا..."></textarea><div class="answer-tools"><button class="record" type="button" data-record="39">🎙 تسجيل الإجابة صوتيًا</button><span class="audio-status" id="status39">لم يبدأ التسجيل</span><audio id="audio39" controls hidden></audio></div></div>
-          <div class="question"><div class="q-title"><span class="q-number">40</span><div>موافقين نجبر العميل يحدّث التطبيق لما ننزّل تعديل مهم؟</div></div><textarea id="a40" placeholder="اكتب الإجابة هنا..."></textarea><div class="answer-tools"><button class="record" type="button" data-record="40">🎙 تسجيل الإجابة صوتيًا</button><span class="audio-status" id="status40">لم يبدأ التسجيل</span><audio id="audio40" controls hidden></audio></div></div>
-        </div>
-      </section>
-
-      <section class="section">
-        <h2 class="section-title"><span class="num">7</span> النطاق</h2>
-        <div class="questions">
-          <div class="question"><div class="q-title"><span class="q-number">41</span><div>إيه أهم 5 حاجات لازم تبقى موجودة وقت الإطلاق؟ وموافقين على تقسيم الشغل لنسخة أولى وإصدار تاني؟ <span class="urgent">عاجل</span></div></div><textarea id="a41" placeholder="اكتب الإجابة هنا..."></textarea><div class="answer-tools"><button class="record" type="button" data-record="41">🎙 تسجيل الإجابة صوتيًا</button><span class="audio-status" id="status41">لم يبدأ التسجيل</span><audio id="audio41" controls hidden></audio></div></div>
-          <div class="question"><div class="q-title"><span class="q-number">42</span><div>هيبقى فيه نقاط ولاء أو ميزة «ادعُ صديق»؟</div></div><textarea id="a42" placeholder="اكتب الإجابة هنا..."></textarea><div class="answer-tools"><button class="record" type="button" data-record="42">🎙 تسجيل الإجابة صوتيًا</button><span class="audio-status" id="status42">لم يبدأ التسجيل</span><audio id="audio42" controls hidden></audio></div></div>
-        </div>
-      </section>
-    </form>
-
-    <div class="footer-note">
-      <strong>ملاحظة:</strong> التسجيل الصوتي يحتاج السماح باستخدام الميكروفون، ويعمل عادةً على HTTPS أو localhost في المتصفحات الحديثة. التسجيلات تظل داخل صفحة المتصفح ولا تُرسل إلى أي خادم. احفظ كل تسجيل من زر التنزيل الذي يظهر بعد إيقافه إذا أردت الاحتفاظ به.
-      <div class="no-print">لحفظ الاستبيان PDF: اضغط «حفظ / طباعة PDF»، ثم اختر Save as PDF من نافذة الطباعة.</div>
+function end(list) {
+  const missing = list.filter(q => !isAnswered(q));
+  const rows = SECTIONS.map((s, i) => {
+    const qs = list.filter(q => q.si === i);
+    if (!qs.length) return '';
+    const n = qs.filter(isAnswered).length;
+    return `<button type="button" class="sec" data-section="${s.id}"><span class="ic">${s.icon}</span>
+      <span>${s.title}<small>تمت الإجابة: ${n} · متبقي: ${qs.length - n}</small></span><span class="done">${n === qs.length ? '✔' : ''}</span></button>`;
+  }).join('');
+  app.innerHTML = `
+    <div class="card center">
+      <h1>${!missing.length ? 'شكراً لكم، خلصتوا 🎉' : missing.length <= list.length / 5 ? 'قربتوا تخلصون 👍' : 'ملخص إجاباتكم'}</h1>
+      <p>جاوبتم ${list.length - missing.length} من ${list.length}. بقي ${missing.length}.</p>
+      <button type="button" class="primary" id="download" style="font-size:18px">⬇️ تحميل الإجابات</button>
+      <p class="muted" id="dlMsg">بعد التحميل أرسلوا الملف لنا بالواتساب أو البريد.</p>
     </div>
-    <div class="bottom-actions">
-      <button class="primary" type="button" onclick="window.print()">حفظ الاستبيان PDF</button>
-      <button class="secondary" type="button" onclick="downloadAnswers()">تنزيل الإجابات النصية</button>
-    </div>
-  </main>
+    ${rows}
+    ${missing.length ? `<div class="card skipped"><h2>أسئلة بدون إجابة</h2>${missing.map(q =>
+      `<button type="button" data-question="${q.id}">${q.sec.icon} ${esc(q.text)}</button>`).join('')}</div>` : ''}
+    <div class="center"><button type="button" class="link" id="reset">مسح والبدء من جديد</button></div>`;
+}
 
-  <script>
-    const recordings = new Map();
-    let activeRecorder = null;
-    let activeQuestion = null;
-    let activeStream = null;
+/* ---------- التسجيل الصوتي + تحويل الكلام لنص ---------- */
+/* على الجوال يتعارض التحويل لنص مع التسجيل على نفس الميكروفون،
+   والتسجيل أهم، فنشغّل التحويل على الكمبيوتر فقط */
+const Speech = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.userAgent))
+  ? null : (window.SpeechRecognition || window.webkitSpeechRecognition);
+let rec = null;        // التسجيل الجاري
+let starting = false;  // ننتظر إذن الميكروفون
 
-    function setStatus(id, text) {
-      const el = document.getElementById('status' + id);
-      if (el) el.textContent = text;
-    }
+async function startRecording(qid) {
+  if (rec || starting) return;
+  if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) {
+    return voiceError('التسجيل ما يشتغل هنا. افتحوا الرابط الآمن (https) في متصفح Chrome أو Safari.');
+  }
+  starting = true;
+  let stream;
+  try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
+  catch (e) { starting = false; return voiceError('ما قدرنا نستخدم الميكروفون. اضغطوا «سماح» لما يسألكم المتصفح.'); }
+  starting = false;
+  if (state.view !== 'question' || state.qid !== qid) return stream.getTracks().forEach(t => t.stop());
 
-    async function startRecording(id, button) {
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) {
-        setStatus(id, 'المتصفح لا يدعم التسجيل. جرّب Chrome أو Edge على HTTPS.');
-        return;
+  const recorder = new MediaRecorder(stream);
+  const chunks = [];
+  const me = rec = { qid, recorder, started: Date.now(), final: '', speech: null, timer: 0 };
+  recorder.ondataavailable = e => e.data.size && chunks.push(e.data);
+  recorder.onstop = async () => {
+    stream.getTracks().forEach(t => t.stop());
+    const type = recorder.mimeType || chunks[0]?.type || 'audio/webm';
+    const blob = new Blob(chunks, { type });
+    if (!blob.size) return voiceError('التسجيل فاضي، جربوا مرة ثانية.');
+    await putAudio(qid, blob);
+    const ext = type.includes('mp4') ? 'm4a' : type.includes('ogg') ? 'ogg' : 'webm';
+    ans(qid).audio = { ext, seconds: Math.round((Date.now() - me.started) / 1000) };
+    save();
+    if (state.view === 'question' && state.qid === qid) { renderVoice(qid); header(visible()); }
+  };
+  recorder.start(1000);
+  ans(qid).transcript = '';
+  me.timer = setInterval(() => {
+    const el = document.getElementById('timer');
+    if (el) el.textContent = clock(Math.floor((Date.now() - me.started) / 1000));
+  }, 500);
+  startSpeech(me);
+  renderVoice(qid);
+}
+
+function startSpeech(me) {
+  if (!Speech) return;
+  try {
+    const sr = new Speech();
+    sr.lang = 'ar-SA';
+    sr.continuous = true;
+    sr.interimResults = true;
+    let fatal = false;
+    sr.onresult = e => {
+      let interim = '';
+      for (let i = e.resultIndex; i < e.results.length; i++) {
+        const t = e.results[i][0].transcript;
+        if (e.results[i].isFinal) me.final += t.trim() + ' '; else interim += t;
       }
-      try {
-        if (activeRecorder && activeRecorder.state === 'recording') {
-          setStatus(id, 'أوقف التسجيل الحالي أولًا.');
-          return;
-        }
-        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        activeStream = stream;
-        const mimeType = MediaRecorder.isTypeSupported('audio/webm;codecs=opus')
-          ? 'audio/webm;codecs=opus' : '';
-        const recorder = new MediaRecorder(stream, mimeType ? { mimeType } : undefined);
-        const chunks = [];
-        recorder.ondataavailable = event => { if (event.data && event.data.size) chunks.push(event.data); };
-        recorder.onstop = () => {
-          const blob = new Blob(chunks, { type: recorder.mimeType || 'audio/webm' });
-          const url = URL.createObjectURL(blob);
-          const audio = document.getElementById('audio' + id);
-          audio.src = url;
-          audio.hidden = false;
-          const old = document.getElementById('download-audio-' + id);
-          if (old) old.remove();
-          const link = document.createElement('a');
-          link.id = 'download-audio-' + id;
-          link.href = url;
-          link.download = 'answer-' + id + '.webm';
-          link.className = 'record';
-          link.textContent = '⬇ تنزيل التسجيل';
-          button.parentElement.appendChild(link);
-          setStatus(id, 'تم حفظ التسجيل داخل الصفحة. يمكنك الاستماع أو تنزيل الملف.');
-          stream.getTracks().forEach(track => track.stop());
-          if (activeQuestion === id) {
-            activeRecorder = null; activeQuestion = null; activeStream = null;
-            button.textContent = '🎙 تسجيل الإجابة صوتيًا';
-            button.classList.remove('recording');
-          }
-        };
-        recorder.start();
-        activeRecorder = recorder;
-        activeQuestion = id;
-        button.textContent = '■ إيقاف التسجيل';
-        button.classList.add('recording');
-        setStatus(id, 'جاري التسجيل...');
-      } catch (error) {
-        setStatus(id, error && error.name === 'NotAllowedError'
-          ? 'لم يتم السماح باستخدام الميكروفون.' : 'تعذر بدء التسجيل. تحقق من إعدادات الميكروفون.');
-      }
-    }
+      ans(me.qid).transcript = (me.final + interim).trim();
+      save();
+      const box = state.qid === me.qid && document.getElementById('transcript');
+      if (box) { box.value = ans(me.qid).transcript; box.closest('label').hidden = false; }
+    };
+    sr.onerror = e => { fatal = !['no-speech', 'aborted'].includes(e.error); }; // نخفي الخطأ ونبقي الصوت
+    sr.onend = () => { if (rec === me && !fatal) { try { sr.start(); } catch (e) { /* لا شيء */ } } };
+    sr.start();
+    me.speech = sr;
+  } catch (e) { /* التحويل غير متاح */ }
+}
 
-    document.querySelectorAll('[data-record]').forEach(button => {
-      button.addEventListener('click', () => {
-        const id = button.dataset.record;
-        if (activeRecorder && activeQuestion === id && activeRecorder.state === 'recording') {
-          activeRecorder.stop();
-          return;
-        }
-        startRecording(id, button);
-      });
+function stopRecording() {
+  if (!rec) return;
+  const me = rec;
+  rec = null;
+  clearInterval(me.timer);
+  try { me.speech?.stop(); } catch (e) { /* لا شيء */ }
+  if (me.recorder.state !== 'inactive') me.recorder.stop();
+}
+
+function voiceError(text) {
+  const el = document.getElementById('warn');
+  if (el) el.textContent = text;
+}
+
+async function renderVoice(qid) {
+  const box = document.getElementById('voice');
+  if (!box) return;
+  const a = ans(qid);
+  const live = rec && rec.qid === qid;
+  const transcriptField = show => `<label ${show ? '' : 'hidden'}>كلامكم مكتوب (تقدرون تصححونه)
+    <textarea id="transcript">${esc(a.transcript)}</textarea></label>`;
+
+  if (live) {
+    box.innerHTML = `<button type="button" class="mic on" data-voice="stop" aria-label="إيقاف التسجيل">■</button>
+      <div class="timer" id="timer">${clock(Math.floor((Date.now() - rec.started) / 1000))}</div>
+      <div>جالسين نسجل… اضغطوا المربع لما تخلصون</div>${transcriptField(!!a.transcript)}`;
+  } else if (a.audio) {
+    box.innerHTML = `<div>✅ تم حفظ تسجيلكم (${clock(a.audio.seconds)})</div>
+      <audio controls id="player"></audio>
+      <button type="button" data-voice="record">🎙️ سجّل من جديد</button>
+      <button type="button" data-voice="delete">🗑️ حذف</button>
+      ${transcriptField(!!Speech || !!a.transcript)}`;
+    const blob = await getAudio(qid);
+    const player = document.getElementById('player');
+    if (!player || state.qid !== qid) return;
+    if (blob) player.src = URL.createObjectURL(blob);
+    else voiceError('ما لقينا ملف التسجيل على هذا الجهاز. سجلوا من جديد.');
+  } else {
+    box.innerHTML = `<button type="button" class="mic" data-voice="record" aria-label="تسجيل صوتي">🎙️</button>
+      <div><b>اضغط وتكلم</b></div>`;
+  }
+}
+
+/* ---------- التصدير ---------- */
+const pad = n => String(n).padStart(2, '0');
+const audioName = q => `${pad(q.si + 1)}-${pad(q.qi + 1)}-${q.id}.${state.answers[q.id].audio.ext}`;
+function choiceText(q) {
+  const a = state.answers[q.id] || {};
+  if (!hasChoice(a)) return '';
+  if (q.type === 'number') return `${a.choice} ${q.unit || ''}`.trim();
+  const opts = optionsOf(q);
+  return [].concat(a.choice).map(k => opts[k] || k).join('، ');
+}
+
+async function download() {
+  const msg = document.getElementById('dlMsg');
+  if (!window.JSZip) { msg.textContent = 'تعذر تجهيز الملف. تأكدوا من الإنترنت ثم أعيدوا فتح الصفحة. إجاباتكم محفوظة.'; return; }
+  msg.textContent = 'نجهز الملف…';
+  const zip = new JSZip();
+  const json = [];
+  const missingAudio = [];
+  const stamp = new Date().toISOString().slice(0, 10);
+  let md = `# إجابات استبيان تطبيق الماسة الشرق للاستقدام\n\nتاريخ التصدير: ${stamp}\n`;
+  let currentSection = -1;
+
+  for (const q of ALL) {
+    const a = state.answers[q.id] || {};
+    const on = applies(q);
+    let file = null;
+    if (a.audio) {
+      const blob = await getAudio(q.id);
+      if (blob) { file = 'audio/' + audioName(q); zip.file(file, blob); }
+      else missingAudio.push(q.text);
+    }
+    json.push({
+      id: q.id, section: q.sec.title, question: q.text, type: q.type,
+      applies: on, answered: on && isAnswered(q),
+      choice: a.choice ?? null, choiceText: choiceText(q),
+      text: a.text || '', transcript: a.transcript || '', audio: file
     });
+    if (!on) continue;
+    if (q.si !== currentSection) { currentSection = q.si; md += `\n## ${q.si + 1}. ${q.sec.title}\n`; }
+    md += `\n### ${q.si + 1}.${q.qi + 1} ${q.text}\n\n`;
+    if (!isAnswered(q)) { md += '- **بدون إجابة (مفتوح)**\n'; continue; }
+    if (choiceText(q)) md += `- الاختيار: ${choiceText(q)}\n`;
+    if (a.text?.trim()) md += `- ملاحظة: ${a.text.trim().replace(/\n/g, ' ')}\n`;
+    if (a.transcript?.trim()) md += `- نص التسجيل (آلي، يحتاج مراجعة): ${a.transcript.trim().replace(/\n/g, ' ')}\n`;
+    if (file) md += `- التسجيل: [${file}](${file})\n`;
+  }
 
-    function downloadAnswers() {
-      const lines = [
-        'استبيان متطلبات تطبيق العمالة المنزلية والخدمات',
-        'اسم الشركة: ' + (document.getElementById('company').value || ''),
-        'اسم المسؤول: ' + (document.getElementById('respondent').value || ''),
-        'التاريخ: ' + (document.getElementById('date').value || ''),
-        'رقم التواصل: ' + (document.getElementById('contact').value || ''),
-        ''
-      ];
-      document.querySelectorAll('.question').forEach(question => {
-        const title = question.querySelector('.q-title').innerText.replace(/\s+/g, ' ').trim();
-        const answer = question.querySelector('textarea').value.trim();
-        lines.push(title, 'الإجابة: ' + (answer || '—'), '');
-      });
-      const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/plain;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = 'home-services-requirements-answers.txt';
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-      URL.revokeObjectURL(url);
-    }
-  </script>
+  zip.file('answers.json', JSON.stringify({ client: 'الماسة الشرق للاستقدام', exportedAt: new Date().toISOString(), answers: json }, null, 2));
+  zip.file('answers.md', md);
+  try {
+    const url = URL.createObjectURL(await zip.generateAsync({ type: 'blob' }));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `almasah-answers-${stamp}.zip`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+    msg.textContent = missingAudio.length
+      ? `تم التحميل، لكن ${missingAudio.length} تسجيل ما انلقى على الجهاز. راجعوها.`
+      : 'تم التحميل ✔ أرسلوا الملف لنا بالواتساب أو البريد.';
+  } catch (e) { msg.textContent = 'صار خطأ في تجهيز الملف. إجاباتكم محفوظة، جربوا مرة ثانية.'; }
+}
+
+/* ---------- الأحداث ---------- */
+document.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  const d = b.dataset;
+
+  if (d.go === 'start') {
+    const list = visible();
+    if (!list.some(isAnswered)) return enter(list[0]);
+    const current = list.find(q => q.id === state.qid);
+    return current && !isAnswered(current) ? openQuestion(current.id) : go(list.find(q => !isAnswered(q)) ? 'question' : 'end', { qid: (list.find(q => !isAnswered(q)) || list[0]).id });
+  }
+  if (d.go === 'question') return openQuestion(state.qid);
+  if (d.go === 'intro') { const q = ALL.find(x => x.id === state.qid); return go('intro', { sid: q.sec.id }); }
+  if (d.go === 'end') return go('end', { fromEnd: false });
+  if (d.go) return go(d.go);
+  if (d.section) return openSection(d.section);
+  if (d.question) return go('question', { qid: d.question, fromEnd: true });
+  if (d.nav) return step(d.nav === 'prev' ? -1 : 1);
+  if (d.voice === 'record') return startRecording(state.qid);
+  if (d.voice === 'stop') { stopRecording(); return; }
+  if (d.voice === 'delete') {
+    const a = ans(state.qid);
+    delete a.audio; delete a.transcript;
+    delAudio(state.qid); save(); renderVoice(state.qid); header(visible());
+    return;
+  }
+  if (d.opt !== undefined) {
+    const q = ALL.find(x => x.id === state.qid);
+    const a = ans(q.id);
+    if (q.type === 'multi') {
+      const set = new Set([].concat(a.choice ?? []));
+      /* خيار «ولا شي» يلغي الباقي والعكس */
+      if (set.has(d.opt)) set.delete(d.opt);
+      else {
+        if (d.opt === 'none') set.clear(); else set.delete('none');
+        set.add(d.opt);
+      }
+      a.choice = [...set];
+    } else a.choice = a.choice === d.opt ? '' : d.opt;
+    save();
+    app.querySelectorAll('[data-opt]').forEach(el => {
+      const on = [].concat(a.choice).includes(el.dataset.opt);
+      el.setAttribute('aria-pressed', on);
+      el.querySelector('.tick').textContent = on ? '✓' : '';
+    });
+    header(visible());
+    return;
+  }
+  if (b.id === 'download') return download();
+  if (b.id === 'reset') return document.getElementById('resetDialog').showModal();
+  if (b.id === 'resetNo') return document.getElementById('resetDialog').close();
+  if (b.id === 'resetYes') {
+    document.getElementById('resetDialog').close();
+    stopRecording();
+    memory.clear();
+    idb('readwrite', s => s.clear()).catch(() => {});
+    state = { answers: {}, view: 'welcome', qid: null, sid: null, fromEnd: false };
+    save(); render();
+  }
+});
+
+document.addEventListener('input', e => {
+  const key = { text: 'text', transcript: 'transcript', num: 'choice' }[e.target.id];
+  if (!key) return;
+  ans(state.qid)[key] = e.target.value;
+  /* التصحيح اليدوي أثناء التسجيل يبقى ولا يمسحه التحويل الآلي */
+  if (key === 'transcript' && rec && rec.qid === state.qid) rec.final = e.target.value + ' ';
+  save();
+  header(visible());
+});
+
+window.addEventListener('pagehide', stopRecording);
+render();
+</script>
 </body>
 </html>

@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101b33">
+  <title>استبيان متطلبات تطبيق العمالة المنزلية</title>
+  <style>
+    :root {
+      --navy: #101b33;
+      --navy-2: #1b2b4b;
+      --yellow: #f4c542;
+      --ink: #172033;
+      --muted: #687386;
+      --line: #e3e8ef;
+      --paper: #ffffff;
+      --bg: #f3f5f8;
+      --soft: #f8f9fb;
+      --danger: #a64a27;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Tahoma, Arial, sans-serif;
+      line-height: 1.8;
+    }
+    .topbar {
+      background: var(--navy);
+      color: #fff;
+      padding: 18px 24px;
+      border-bottom: 4px solid var(--yellow);
+    }
+    .topbar-inner, main { max-width: 1000px; margin: 0 auto; }
+    .brand { font-size: 13px; color: #c9d2e2; letter-spacing: .2px; }
+    .topbar h1 { margin: 5px 0 0; font-size: clamp(21px, 3vw, 30px); line-height: 1.5; }
+    main { padding: 28px 18px 60px; }
+    .intro {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 22px;
+      box-shadow: 0 5px 20px rgba(16,27,51,.04);
+    }
+    .intro p { margin: 7px 0; color: var(--muted); }
+    .meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .meta label { font-size: 13px; color: var(--muted); display: block; }
+    .meta input {
+      width: 100%; border: 0; border-bottom: 1px solid #cbd3df;
+      border-radius: 0; padding: 8px 2px; outline: none; font: inherit; background: transparent;
+    }
+    .toolbar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap; margin: 18px 0 24px;
+    }
+    .progress { color: var(--muted); font-size: 13px; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    button {
+      border: 0; border-radius: 9px; padding: 10px 16px;
+      font: 700 14px Tahoma, Arial, sans-serif; cursor: pointer;
+      transition: transform .15s ease, opacity .15s ease;
+    }
+    button:hover { transform: translateY(-1px); }
+    button:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+    .primary { background: var(--yellow); color: var(--navy); }
+    .secondary { background: var(--navy); color: #fff; }
+    .light { background: #edf1f6; color: var(--navy); }
+    .section {
+      background: var(--paper); border: 1px solid var(--line);
+      border-radius: 15px; margin: 18px 0; overflow: hidden;
+      box-shadow: 0 4px 18px rgba(16,27,51,.035);
+      break-inside: avoid;
+    }
+    .section-title {
+      margin: 0; padding: 14px 20px; background: var(--navy);
+      color: #fff; font-size: 17px; display: flex; align-items: center; gap: 10px;
+    }
+    .section-title .num {
+      width: 27px; height: 27px; border-radius: 8px;
+      background: var(--yellow); color: var(--navy);
+      display: inline-grid; place-items: center; font-size: 13px;
+    }
+    .questions { padding: 4px 20px 12px; }
+    .question {
+      padding: 17px 0; border-bottom: 1px solid var(--line);
+      break-inside: avoid;
+    }
+    .question:last-child { border-bottom: 0; }
+    .q-title {
+      display: flex; gap: 10px; align-items: flex-start;
+      font-weight: 700; font-size: 15px; margin-bottom: 10px;
+    }
+    .q-number {
+      flex: 0 0 30px; height: 30px; display: grid; place-items: center;
+      background: #f1f3f7; color: var(--navy); border-radius: 8px; font-size: 13px;
+    }
+    .urgent {
+      display: inline-block; font-size: 11px; color: var(--danger);
+      background: #fff1eb; border: 1px solid #f4d3c5;
+      border-radius: 20px; padding: 0 9px; margin-right: 6px; white-space: nowrap;
+      vertical-align: 2px;
+    }
+    textarea {
+      width: 100%; min-height: 88px; resize: vertical;
+      border: 1px solid #dce2eb; border-radius: 10px;
+      padding: 12px 13px; font: 14px/1.8 Tahoma, Arial, sans-serif;
+      color: var(--ink); background: #fcfcfd; outline: none;
+    }
+    textarea:focus, .meta input:focus { border-color: #d2a91f; }
+    .answer-tools {
+      display: flex; align-items: center; gap: 9px; flex-wrap: wrap; margin-top: 9px;
+    }
+    .record {
+      background: #edf1f6; color: var(--navy); padding: 7px 11px; font-size: 12px;
+    }
+    .record.recording { background: #fff0ed; color: #a12e22; }
+    .audio-status { color: var(--muted); font-size: 12px; }
+    audio { height: 34px; max-width: 260px; }
+    .footer-note {
+      margin-top: 25px; padding: 17px 20px; border: 1px dashed #cbd3df;
+      border-radius: 12px; color: var(--muted); font-size: 13px; background: #fff;
+    }
+    .bottom-actions {
+      display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;
+      margin: 26px 0 10px;
+    }
+    @media (max-width: 600px) {
+      main { padding: 18px 12px 40px; }
+      .meta { grid-template-columns: 1fr; }
+      .intro { padding: 18px; }
+      .questions { padding-inline: 14px; }
+      .section-title { padding-inline: 15px; }
+      .toolbar { align-items: flex-start; }
+    }
+    @media print {
+      @page { size: A4; margin: 13mm 12mm; }
+      body { background: #fff; color: #111; font-size: 11pt; }
+      .topbar { background: #fff !important; color: var(--navy) !important; border-bottom: 2px solid #d5ae28; padding: 0 0 12px; }
+      .brand { color: #555 !important; }
+      main { max-width: none; padding: 14px 0 0; }
+      .intro, .section { box-shadow: none; }
+      .intro { padding: 14px; }
+      .toolbar, .answer-tools, .bottom-actions, .footer-note .no-print { display: none !important; }
+      .section { border: 1px solid #cfd4dc; margin: 12px 0; }
+      .section-title { background: #eef1f5 !important; color: #101b33 !important; border-bottom: 1px solid #cfd4dc; }
+      .section-title .num { border: 1px solid #b99a32; }
+      .question { padding: 12px 0; }
+      textarea {
+        min-height: 74px; background: #fff !important; border: 1px solid #cfd4dc;
+        color: #111; resize: none; overflow: visible;
+      }
+      input { color: #111; }
+      .urgent { color: #8b321c !important; background: #fff !important; }
+      .section, .question, .intro { break-inside: avoid; }
+      * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">استبيان جمع المتطلبات</div>
+      <h1>تطبيق العمالة المنزلية والخدمات</h1>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro">
+      <strong>السادة فريق الشركة،</strong>
+      <p>نرجو الإجابة عن الأسئلة التالية بالتفصيل قدر الإمكان، حتى نتمكن من تحديد متطلبات التطبيق وآلية التشغيل والتكاملات المطلوبة قبل بدء التنفيذ.</p>
+      <p>جميع الإجابات مقالية. يمكن كتابة الإجابة أو الضغط على «تحويل صوتي إلى نص» بجوار كل سؤال؛ يتم وضع الكلام كنص ولا يُحفظ تسجيل صوتي في الصفحة. الأسئلة العاجلة موضحة بعلامة مستقلة.</p>
+      <div class="meta">
+        <div><label for="company">اسم الشركة</label><input id="company" type="text" placeholder="اكتب اسم الشركة"></div>
+        <div><label for="respondent">اسم الشخص المسؤول عن الإجابات</label><input id="respondent" type="text" placeholder="اكتب الاسم"></div>
+        <div><label for="date">التاريخ</label><input id="date" type="date"></div>
+        <div><label for="contact">رقم التواصل</label><input id="contact" type="text" placeholder="رقم الجوال أو وسيلة التواصل"></div>
+      </div>
+    </section>
+
+    <div class="toolbar">
+      <div class="progress" id="progress">42 سؤالًا — اكتب الإجابات ثم احفظ نسخة PDF.</div>
+      <div class="actions">
+        <button class="light" type="button" onclick="window.print()">حفظ / طباعة PDF</button>
+        <button class="secondary" type="button" onclick="downloadAnswers()">تنزيل الإجابات النصية</button>
+      </div>
+    </div>
+
+    <form id="questionnaire">
+      <section class="section">
+        <h2 class="section-title"><span class="num">1</span> الدفع والأسعار والضريبة</h2>
+        <div class="questions">
+          <div class="question"><div class="q-title"><span class="q-number">1</span><div>أي بوابة دفع هنستخدم؟ وعندكم حساب تاجر؟ <span class="urgent">عاجل</span></div></div><textarea id="a1" placeholder="اكتب الإجابة هنا..."></textarea><div class="answer-tools"><button class="record" type="button" data-record="1">🎙 تسجيل الإجابة صوتيًا</button><span class="audio-status" id="status1">لم يبدأ التحويل</span></div></div>
+          <div class="question"><div class="q-title"><span class="q-number">2</span><div>إيه وسائل الدفع اللي هتبقى موجودة وقت الإطلاق: مدى، فيزا، Apple Pay، STC Pay، تابي، تمارا، تحويل بنكي؟ <span class="urgent">عاجل</span></div></div><textarea id="a2" placeholder="اكتب الإجابة هنا..."></textarea><div class="answer-tools"><button class="record" type="button" data-record="2">🎙 تسجيل الإجابة صوتيًا</button><span class="audio-status" id="status2">لم يبدأ التحويل</span></div></div>
+          <div class="question"><div class="q-title"><span class="q-number">3</span><div>الفلوس بتتدفع امتى: كلها مرة واحدة، ولا عربون، ولا دفعات مع كل مرحلة؟ وبأي نسب؟ <span class="urgent">عاجل</span></div></div><textarea id="a3" placeholder="اكتب الإجابة هنا..."></textarea><div class="answer-tools"><button class="record" type="button" data-record="3">🎙 تسجيل الإجابة صوتيًا</button><span class="audio-status" id="status3">لم يبدأ التحويل</span></div></div>
+          <div class="question"><div class="q-title"><span class="q-number">4</span><div>إيه المبالغ اللي العميل يشوفها: قيمة الخدمة، الرسوم الحكومية، التأمين، الضريبة؟ <span class="urgent">عاجل</span></div></div><textarea id="a4" placeholder="اكتب الإجابة هنا..."></textarea><div class="answer-tools"><button class="record" type="button" data-record="4">🎙 تسجيل الإجابة صوتيًا</button><span class="audio-status" id="status4">لم يبدأ التحويل</span></div></div>
+          <div class="question"><div class="q-title"><span class="q-number">5</span><div>السعر بيختلف حسب المدينة أو حسب سرعة الإجراءات؟</div></div><textarea id="a5" placeholder="اكتب الإجابة هنا..."></textarea><div class="answer-tools"><button class="record" type="button" data-record="5">🎙 تسجيل الإجابة صوتيًا</button><span class="audio-status" id="status5">لم يبدأ التحويل</span></div></div>
+          <div class="question"><div class="q-title"><span class="q-number">6</span><div>إيه باقات الإيجار (ساعة، يوم، شهر) وأسعارها؟ وأقل عدد ساعات كام؟</div></div><textarea id="a6" placeholder="اكتب الإجابة هنا..."></textarea><div class="answer-tools"><button class="record" type="button" data-record="6">🎙 تسجيل الإجابة صوتيًا</button><span class="audio-status" id="status6">لم يبدأ التحويل</span></div></div>
+          <div class="question"><div class="q-title"><span class="q-number">7</span><div>الشركة مسجلة في ضريبة القيمة المضافة؟ ووصلها إشعار من ZATCA بالفوترة الإلكترونية؟ <span class="urgent">عاجل</span></div></div><textarea id="a7" placeholder="اكتب الإجابة هنا..."></textarea><div class="answer-tools"><button class="record" type="button" data-record="7">🎙 تسجيل الإجابة صوتيًا</button><span class="audio-status" id="status7">لم يبدأ التحويل</span></div></div>
+          <div class="question"><div class="q-title"><span class="q-number">8</span><div>مين المحاسب اللي هيوافق على طريقة عرض الضريبة؟ <span class="urgent">عاجل</span></div></div><textarea id="a8" placeholder="اكتب الإجابة هنا..."></textarea><div class="answer-tools"><button class="record" type="button" data-record="8">🎙 تسجيل الإجابة صوتيًا</button><span class="audio-status" id="status8">لم يبدأ التحويل</span></div></div>
+          <div class="question"><div class="q-title"><span class="q-number">9</span><div>إيه اللي لازم يظهر في الفاتورة؟ ومحتاجين نموذج من فاتورتكم الحالية.</div></div><textarea id="a9" placeholder="اكتب الإجابة هنا..."></textarea><div class="answer-tools"><button class="record" type="button" data-record="9">🎙 تسجيل الإجابة صوتيًا</button><span class="audio-status" id="status9">لم يبدأ التحويل</span></div></div>
+          <div class="question"><div class="q-title"><span class="q-number">10</span><div>لو الدفع فشل، العامل يفضل محجوز قد إيه؟ والعميل يقدر يحاول كام مرة؟</div></div><textarea id="a10" placeholder="اكتب الإجابة هنا..."></textarea><div class="answer-tools"><button class="record" type="button" data-record="10">🎙 تسجيل الإجابة صوتيًا</button><span class="audio-status" id="status10">لم يبدأ التحويل</span></div></div>
+          <div class="question"><div class="q-title"><span class="q-number">11</span><div>سياسة الإلغاء واسترجاع الفلوس في كل مرحلة إيه؟ ومين اللي يوافق على الاسترجاع؟ <span class="urgent">عاجل</span></div></div><textarea id="a11" placeholder="اكتب الإجابة هنا..."></textarea><div class="answer-tools"><button class="record" type="button" data-record="11">🎙 تسجيل الإجابة صوتيًا</button><span class="audio-status" id="status11">لم يبدأ التحويل</span></div></div>
+          <div class="question"><div class="q-title"><span class="q-number">12</span><div>هنقبل بطاقات أجنبية؟</div></div><textarea id="a12" placeholder="اكتب الإجابة هنا..."></textarea><div class="answer-tools"><button class="record" type="button" data-record="12">🎙 تسجيل الإجابة صوتيًا</button><span class="audio-status" id="status12">لم يبدأ التحويل</span></div></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title"><span class="num">2</span> الطلب والعقود والمراحل</h2>
+        <div class="questions">
+          <div class="question"><div class="q-title"><span class="q-number">13</span><div>إيه الحقول اللي في نموذج الطلب لكل قسم؟ <span class="urgent">عاجل</span></div></div><textarea id="a13" placeholder="اكتب الإجابة هنا..."></textarea><div class="answer-tools"><button class="record" type="button" data-record="13">🎙 تسجيل الإجابة صوتيًا</button><span class="audio-status" id="status13">لم يبدأ التحويل</span></div></div>
+          <div class="question"><div class="q-title"><span class="q-number">14</span><div>إيه شروط كل خدمة: التأشيرة في الاستقدام، وشروط الإيجار، وشروط نقل الكفالة؟ <span class="urgent">عاجل</span></div></div><textarea id="a14" placeholder="اكتب الإجابة هنا..."></textarea><div class="answer-tools"><button class="record" type="button" data-record="14">🎙 تسجيل الإجابة صوتيًا</button><span class="audio-status" id="status14">لم يبدأ التحويل</span></div></div>
+          <div class="question"><div class="q-title"><span class="q-number">15</span><div>إيه المستندات اللي العميل يرفعها؟ وبأي صيغة؟ وأقصى حجم ليها كام؟</div></div><textarea id="a15" placeholder="اكتب الإجابة هنا..."></textarea><div class="answer-tools"><button class="record" type="button" data-record="15">🎙 تسجيل الإجابة صوتيًا</button><span class="audio-status" id="status15">لم يبدأ التحويل</span></div></div>
+          <div class="question"><div class="q-title"><span class="q-number">16</span><div>في الساعة اللي العميل يقدر يعدّل فيها، يعدّل إيه بالظبط؟ والساعة دي تفضل سارية بعد ما يدفع؟</div></div><textarea id="a16" placeholder="اكتب الإجابة هنا..."></textarea><div class="answer-tools"><button class="record" type="button" data-record="16">🎙 تسجيل الإجابة صوتيًا</button><span class="audio-status" id="status16">لم يبدأ التحويل</span></div></div>
+          <div class="question"><div class="q-title"><span class="q-number">17</span><div>إيه اللي بيحصل بعد ما العميل يبعت الطلب، خطوة بخطوة؟ والرد بياخد قد إيه؟ <span class="urgent">عاجل</span></div></div><textarea id="a17" placeholder="اكتب الإجابة هنا..."></textarea><div class="answer-tools"><button class="record" type="button" data-record="17">🎙 تسجيل الإجابة صوتيًا</button><span class="audio-status" id="status17">لم يبدأ التحويل</span></div></div>
+          <div class="question"><div class="q-title"><span class="q-number">18</span><div>إيه مراحل الإيجار ونقل الكفالة؟ وكل مرحلة بتاخد قد إيه في المتوسط؟</div></div><textarea id="a18" placeholder="اكتب الإجابة هنا..."></textarea><div class="answer-tools"><button class="record" type="button" data-record="18">🎙 تسجيل الإجابة صوتيًا</button><span class="audio-status" id="status18">لم يبدأ التحويل</span></div></div>
+          <div class="question"><div class="q-title"><span class="q-number">19</span><div>منصة مساند دورها إيه في شغلكم؟ <span class="urgent">عاجل</span></div></div><textarea id="a19" placeholder="اكتب الإجابة هنا..."></textarea><div class="answer-tools"><button class="record" type="button" data-record="19">🎙 تسجيل الإجابة صوتيًا</button><span class="audio-status" id="status19">لم يبدأ التحويل</span></div></div>
+          <div class="question"><div class="q-title"><span class="q-number">20</span><div>العميل يقدر يشوف العقد أو ينزّل نسخة منه؟</div></div><textarea id="a20" placeholder="اكتب الإجابة هنا..."></textarea><div class="answer-tools"><button class="record" type="button" data-record="20">🎙 تسجيل الإجابة صوتيًا</button><span class="audio-status" id="status20">لم يبدأ التحويل</span></div></div>
+          <div class="question"><div class="q-title"><span class="q-number">21</span><div>لو العامل بقى مش متاح بعد ما العميل طلبه، نعمل إيه؟</div></div><textarea id="a21" placeholder="اكتب الإجابة هنا..."></textarea><div class="answer-tools"><button class="record" type="button" data-record="21">🎙 تسجيل الإجابة صوتيًا</button><span class="audio-status" id="status21">لم يبدأ التحويل</span></div></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title"><span class="num">3</span> التسجيل والحساب</h2>
+        <div class="questions">
+          <div class="question"><div class="q-title"><span class="q-number">22</span><div>الدخول يبقى برمز OTP بس، ولا بكلمة مرور، ولا الاتنين؟ <span class="urgent">عاجل</span></div></div><textarea id="a22" placeholder="اكتب الإجابة هنا..."></textarea><div class="answer-tools"><button class="record" type="button" data-record="22">🎙 تسجيل الإجابة صوتيًا</button><span class="audio-status" id="status22">لم يبدأ التحويل</span></div></div>
+          <div class="question"><div class="q-title"><span class="q-number">23</span><div>رمز التحقق 4 أرقام ولا 6؟ ويفضل صالح قد إيه؟</div></div><textarea id="a23" placeholder="اكتب الإجابة هنا..."></textarea><div class="answer-tools"><button class="record" type="button" data-record="23">🎙 تسجيل الإجابة صوتيًا</button><span class="audio-status" id="status23">لم يبدأ التحويل</span></div></div>
+          <div class="question"><div class="q-title"><span class="q-number">24</span><div>الدخول بحساب Apple أو Google مابيدناش رقم الهوية ولا الجوال، فعملنا شاشة «تكملة البيانات». موافقين عليها؟</div></div><textarea id="a24" placeholder="اكتب الإجابة هنا..."></textarea><div class="answer-tools"><button class="record" type="button" data-record="24">🎙 تسجيل الإجابة صوتيًا</button><span class="audio-status" id="status24">لم يبدأ التحويل</span></div></div>
+          <div class="question"><div class="q-title"><span class="q-number">25</span><div>نتأكد من هوية العميل عن طريق نفاذ؟</div></div><textarea id="a25" placeholder="اكتب الإجابة هنا..."></textarea><div class="answer-tools"><button class="record" type="button" data-record="25">🎙 تسجيل الإجابة صوتيًا</button><span class="audio-status" id="status25">لم يبدأ التحويل</span></div></div>
+          <div class="question"><div class="q-title"><span class="q-number">26</span><div>لو العميل شركة أو مؤسسة، بياناته هتختلف؟</div></div><textarea id="a26" placeholder="اكتب الإجابة هنا..."></textarea><div class="answer-tools"><button class="record" type="button" data-record="26">🎙 تسجيل الإجابة صوتيًا</button><span class="audio-status" id="status26">لم يبدأ التحويل</span></div></div>
+          <div class="question"><div class="q-title"><span class="q-number">27</span><div>لو العميل عايز يحذف حسابه وعنده طلب لسه شغال، نعمل إيه؟ وإيه البيانات اللي لازم تتحفظ بعد الحذف؟</div></div><textarea id="a27" placeholder="اكتب الإجابة هنا..."></textarea><div class="answer-tools"><button class="record" type="button" data-record="27">🎙 تسجيل الإجابة صوتيًا</button><span class="audio-status" id="status27">لم يبدأ التحويل</span></div></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title"><span class="num">4</span> العمالة والخصوصية</h2>
+        <div class="questions">
+          <div class="question"><div class="q-title"><span class="q-number">28</span><div>هتبعتولنا صور العاملات الحقيقية وصور الإعلانات؟ الصور اللي في التصميم دلوقتي مؤقتة.</div></div><textarea id="a28" placeholder="اكتب الإجابة هنا..."></textarea><div class="answer-tools"><button class="record" type="button" data-record="28">🎙 تسجيل الإجابة صوتيًا</button><span class="audio-status" id="status28">لم يبدأ التحويل</span></div></div>
+          <div class="question"><div class="q-title"><span class="q-number">29</span><div>إيه البيانات اللي تظهر في كارت العامل وفي صفحة التفاصيل في كل قسم؟</div></div><textarea id="a29" placeholder="اكتب الإجابة هنا..."></textarea><div class="answer-tools"><button class="record" type="button" data-record="29">🎙 تسجيل الإجابة صوتيًا</button><span class="audio-status" id="status29">لم يبدأ التحويل</span></div></div>
+          <div class="question"><div class="q-title"><span class="q-number">30</span><div>إيه بيانات العامل اللي لازم تفضل خاصة ومايشوفهاش العميل؟ <span class="urgent">عاجل</span></div></div><textarea id="a30" placeholder="اكتب الإجابة هنا..."></textarea><div class="answer-tools"><button class="record" type="button" data-record="30">🎙 تسجيل الإجابة صوتيًا</button><span class="audio-status" id="status30">لم يبدأ التحويل</span></div></div>
+          <div class="question"><div class="q-title"><span class="q-number">31</span><div>بتوثقوا موافقة العامل على نشر بياناته إزاي؟ ومين اللي بيبعت البيانات؟</div></div><textarea id="a31" placeholder="اكتب الإجابة هنا..."></textarea><div class="answer-tools"><button class="record" type="button" data-record="31">🎙 تسجيل الإجابة صوتيًا</button><span class="audio-status" id="status31">لم يبدأ التحويل</span></div></div>
+          <div class="question"><div class="q-title"><span class="q-number">32</span><div>عندكم سياسة خصوصية، أو مستشار قال رأيه في تخزين البيانات؟</div></div><textarea id="a32" placeholder="اكتب الإجابة هنا..."></textarea><div class="answer-tools"><button class="record" type="button" data-record="32">🎙 تسجيل الإجابة صوتيًا</button><span class="audio-status" id="status32">لم يبدأ التحويل</span></div></div>
+          <div class="question"><div class="q-title"><span class="q-number">33</span><div>هيبقى فيه فيديو تعريفي لكل عامل؟</div></div><textarea id="a33" placeholder="اكتب الإجابة هنا..."></textarea><div class="answer-tools"><button class="record" type="button" data-record="33">🎙 تسجيل الإجابة صوتيًا</button><span class="audio-status" id="status33">لم يبدأ التحويل</span></div></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title"><span class="num">5</span> التصميم والمحتوى</h2>
+        <div class="questions">
+          <div class="question"><div class="q-title"><span class="q-number">34</span><div>إيه درجة الأصفر اللي طلبتوها بالظبط؟ وموافقين يبقى للأزرار الأساسية بس، والكحلي للخلفيات؟</div></div><textarea id="a34" placeholder="اكتب الإجابة هنا..."></textarea><div class="answer-tools"><button class="record" type="button" data-record="34">🎙 تسجيل الإجابة صوتيًا</button><span class="audio-status" id="status34">لم يبدأ التحويل</span></div></div>
+          <div class="question"><div class="q-title"><span class="q-number">35</span><div>محتاجين ملفات الشعار الأصلية (SVG أو AI) والخطوط.</div></div><textarea id="a35" placeholder="اكتب الإجابة هنا..."></textarea><div class="answer-tools"><button class="record" type="button" data-record="35">🎙 تسجيل الإجابة صوتيًا</button><span class="audio-status" id="status35">لم يبدأ التحويل</span></div></div>
+          <div class="question"><div class="q-title"><span class="q-number">36</span><div>مين اللي بيعمل العروض؟ وأنواعها إيه؟</div></div><textarea id="a36" placeholder="اكتب الإجابة هنا..."></textarea><div class="answer-tools"><button class="record" type="button" data-record="36">🎙 تسجيل الإجابة صوتيًا</button><span class="audio-status" id="status36">لم يبدأ التحويل</span></div></div>
+          <div class="question"><div class="q-title"><span class="q-number">37</span><div>محتاجين محتوى صفحات الشركة: النبذة، والفروع، والأسئلة الشائعة، والشروط.</div></div><textarea id="a37" placeholder="اكتب الإجابة هنا..."></textarea><div class="answer-tools"><button class="record" type="button" data-record="37">🎙 تسجيل الإجابة صوتيًا</button><span class="audio-status" id="status37">لم يبدأ التحويل</span></div></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title"><span class="num">6</span> التشغيل</h2>
+        <div class="questions">
+          <div class="question"><div class="q-title"><span class="q-number">38</span><div>كام موظف هيشتغل على لوحة التحكم؟ وكل واحد دوره إيه؟</div></div><textarea id="a38" placeholder="اكتب الإجابة هنا..."></textarea><div class="answer-tools"><button class="record" type="button" data-record="38">🎙 تسجيل الإجابة صوتيًا</button><span class="audio-status" id="status38">لم يبدأ التحويل</span></div></div>
+          <div class="question"><div class="q-title"><span class="q-number">39</span><div>خدمة العملاء شغالة من امتى لامتى؟ وإيه أرقام الاتصال والواتساب؟</div></div><textarea id="a39" placeholder="اكتب الإجابة هنا..."></textarea><div class="answer-tools"><button class="record" type="button" data-record="39">🎙 تسجيل الإجابة صوتيًا</button><span class="audio-status" id="status39">لم يبدأ التحويل</span></div></div>
+          <div class="question"><div class="q-title"><span class="q-number">40</span><div>موافقين نجبر العميل يحدّث التطبيق لما ننزّل تعديل مهم؟</div></div><textarea id="a40" placeholder="اكتب الإجابة هنا..."></textarea><div class="answer-tools"><button class="record" type="button" data-record="40">🎙 تسجيل الإجابة صوتيًا</button><span class="audio-status" id="status40">لم يبدأ التحويل</span></div></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title"><span class="num">7</span> النطاق</h2>
+        <div class="questions">
+          <div class="question"><div class="q-title"><span class="q-number">41</span><div>إيه أهم 5 حاجات لازم تبقى موجودة وقت الإطلاق؟ وموافقين على تقسيم الشغل لنسخة أولى وإصدار تاني؟ <span class="urgent">عاجل</span></div></div><textarea id="a41" placeholder="اكتب الإجابة هنا..."></textarea><div class="answer-tools"><button class="record" type="button" data-record="41">🎙 تسجيل الإجابة صوتيًا</button><span class="audio-status" id="status41">لم يبدأ التحويل</span></div></div>
+          <div class="question"><div class="q-title"><span class="q-number">42</span><div>هيبقى فيه نقاط ولاء أو ميزة «ادعُ صديق»؟</div></div><textarea id="a42" placeholder="اكتب الإجابة هنا..."></textarea><div class="answer-tools"><button class="record" type="button" data-record="42">🎙 تسجيل الإجابة صوتيًا</button><span class="audio-status" id="status42">لم يبدأ التحويل</span></div></div>
+        </div>
+      </section>
+    </form>
+
+    <div class="footer-note">
+      <strong>ملاحظة:</strong> التحويل الصوتي إلى نص يحتاج السماح باستخدام الميكروفون ويعمل عادةً على HTTPS أو localhost في المتصفحات الحديثة. يتم وضع النص في خانة الإجابة ولا يُحفظ صوت أو ملف صوتي في هذه الصفحة.
+      <div class="no-print">لحفظ الاستبيان PDF: اضغط «حفظ / طباعة PDF»، ثم اختر Save as PDF من نافذة الطباعة.</div>
+    </div>
+    <div class="bottom-actions">
+      <button class="primary" type="button" onclick="window.print()">حفظ الاستبيان PDF</button>
+      <button class="secondary" type="button" onclick="downloadAnswers()">تنزيل الإجابات النصية</button>
+    </div>
+  </main>
+
+  <script>
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    let activeRecognition = null;
+    let activeQuestion = null;
+
+    function setStatus(id, text) {
+      const el = document.getElementById('status' + id);
+      if (el) el.textContent = text;
+    }
+
+    function resetVoiceButton(button) {
+      button.textContent = '🎙 تحويل الصوت إلى نص';
+      button.classList.remove('recording');
+    }
+
+    function appendTranscript(id, text) {
+      const textarea = document.getElementById('a' + id);
+      if (!textarea) return;
+      const existing = textarea.value.trim();
+      textarea.value = existing ? existing + '\n' + text.trim() : text.trim();
+    }
+
+    function startSpeechToText(id, button) {
+      if (!SpeechRecognition) {
+        setStatus(id, 'تحويل الصوت إلى نص غير مدعوم في هذا المتصفح. استخدم Chrome أو Edge حديثًا.');
+        return;
+      }
+      if (activeRecognition) {
+        setStatus(activeQuestion, 'أوقف التحويل الحالي أولًا.');
+        return;
+      }
+
+      const recognition = new SpeechRecognition();
+      recognition.lang = 'ar-SA';
+      recognition.continuous = true;
+      recognition.interimResults = false;
+      recognition.onresult = event => {
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+          if (event.results[i].isFinal) appendTranscript(id, event.results[i][0].transcript);
+        }
+      };
+      recognition.onerror = event => {
+        const messages = {
+          notallowed: 'لم يتم السماح باستخدام الميكروفون.',
+          audio_capture: 'تعذر الوصول إلى الميكروفون.',
+          no_speech: 'لم يتم اكتشاف كلام.',
+          network: 'فشل تحويل الصوت؛ تحقق من الاتصال.'
+        };
+        setStatus(id, messages[event.error] || 'تعذر التحويل الصوتي إلى نص.');
+      };
+      recognition.onend = () => {
+        if (activeQuestion === id) {
+          activeRecognition = null;
+          activeQuestion = null;
+          resetVoiceButton(button);
+          setStatus(id, 'تم وضع الكلام كنص. لم يُحفظ تسجيل صوتي.');
+        }
+      };
+
+      try {
+        recognition.start();
+        activeRecognition = recognition;
+        activeQuestion = id;
+        button.textContent = '■ إيقاف التحويل';
+        button.classList.add('recording');
+        setStatus(id, 'تحدث الآن...');
+      } catch (error) {
+        setStatus(id, 'تعذر بدء التحويل الصوتي إلى نص.');
+      }
+    }
+
+    document.querySelectorAll('[data-record]').forEach(button => {
+      button.textContent = '🎙 تحويل الصوت إلى نص';
+      button.addEventListener('click', () => {
+        const id = button.dataset.record;
+        if (activeRecognition && activeQuestion === id) {
+          activeRecognition.stop();
+          return;
+        }
+        startSpeechToText(id, button);
+      });
+    });
+
+    function downloadAnswers() {
+      const lines = [
+        'استبيان متطلبات تطبيق العمالة المنزلية والخدمات',
+        'اسم الشركة: ' + (document.getElementById('company').value || ''),
+        'اسم المسؤول: ' + (document.getElementById('respondent').value || ''),
+        'التاريخ: ' + (document.getElementById('date').value || ''),
+        'رقم التواصل: ' + (document.getElementById('contact').value || ''),
+        ''
+      ];
+      document.querySelectorAll('.question').forEach(question => {
+        const title = question.querySelector('.q-title').innerText.replace(/\s+/g, ' ').trim();
+        const answer = question.querySelector('textarea').value.trim();
+        lines.push(title, 'الإجابة: ' + (answer || '—'), '');
+      });
+      const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'home-services-requirements-answers.txt';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+    }
+  </script>
+</body>
+</html>
